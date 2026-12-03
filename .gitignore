@@ -6,7 +6,7 @@ __pycache__/
 .venv/
 
 # Datasets & raw images (NEVER commit)
-data/
+/data/
 *.npz
 *.npy
 *.tar
