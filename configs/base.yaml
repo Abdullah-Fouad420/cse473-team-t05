@@ -1,0 +1,38 @@
+team: "T05"
+seed: 42
+
+data:
+  image_size: 64
+  channels: 3
+  val_fraction: 0.10
+  low_label_fraction: 0.10
+  dataset_npz_path: "data/dataset_64x64.npz"
+  stats_path: "configs/norm_stats.json"
+  # Fixed Team T05 mapping — NEVER reorder
+  classes:
+    0: { wnid: "n01669191", name: "box turtle" }
+    1: { wnid: "n01806143", name: "peacock" }
+    2: { wnid: "n02111129", name: "Leonberg" }
+    3: { wnid: "n02111277", name: "Newfoundland" }
+    4: { wnid: "n02492660", name: "howler monkey" }
+    5: { wnid: "n03345487", name: "fire engine" }
+    6: { wnid: "n03764736", name: "milk can" }
+    7: { wnid: "n04252225", name: "snowplow" }
+    8: { wnid: "n04447861", name: "toilet seat" }
+    9: { wnid: "n09288635", name: "geyser" }
+
+autoencoder:
+  latent_dim: 64
+  epochs: 50
+  batch_size: 128
+  lr: 1.0e-3
+  denoising: false
+  noise_std: 0.1
+
+classifier:
+  num_classes: 10
+  batch_size: 128
+  max_steps: 3000          # Step-based budget (fair across 100% and 10% labels)
+  eval_every_steps: 100
+  early_stop_patience: 5   # Stop after 5 evals with no VAL macro-F1 improvement
+  low_label_seeds: [42, 123, 456]

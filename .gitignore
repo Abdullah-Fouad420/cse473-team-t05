@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# Datasets & raw images (NEVER commit)
+data/
+*.npz
+*.npy
+*.tar
+*.tar.gz
+*.zip
+*.jpg
+*.jpeg
+*.png
+!results/figures/*.png
+
+# Model weights & checkpoints (store on Drive, log SHA-256 in results/checkpoints.csv)
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+
+# OS / Editor
+.DS_Store
+.vscode/
