@@ -1,0 +1,605 @@
+{
+  "model": {
+    "run_id": "run3_latent128",
+    "latent_dim": 128,
+    "channels": [
+      32,
+      64,
+      128
+    ],
+    "checkpoint": "checkpoints\\run3_latent128\\last_ckpt.pt",
+    "checkpoint_sha256": "87421f17259b02d941f54bd0238685efd3a3bde0e340aae2e84e977f40705177",
+    "logged_val_mse": 0.011717937886714935,
+    "recomputed_val_mse": 0.011718,
+    "recomputed_val_psnr_db": 19.31
+  },
+  "val_split": {
+    "n_samples": 1280,
+    "n_classes": 10,
+    "class_names": [
+      "box turtle",
+      "peacock",
+      "Leonberg",
+      "Newfoundland",
+      "howler monkey",
+      "fire engine",
+      "milk can",
+      "snowplow",
+      "toilet seat",
+      "geyser"
+    ]
+  },
+  "latent_stats": {
+    "dim_std_min": 6.5945,
+    "dim_std_median": 7.9355,
+    "dim_std_max": 19.8095,
+    "n_near_dead_dims": 0,
+    "l2_norm_mean": 107.365,
+    "l2_norm_std": 20.952,
+    "l2_norm_min": 40.549,
+    "l2_norm_max": 182.271,
+    "effective_dim_pr": 25.42,
+    "pca_cumvar": {
+      "2": 0.2178,
+      "10": 0.474,
+      "32": 0.6966,
+      "64": 0.8545
+    },
+    "pca_2d_explained_ratio": [
+      0.1425,
+      0.0753
+    ],
+    "umap_available": true
+  },
+  "overlap_128d": {
+    "k": 10,
+    "overall_1nn_purity": 0.2617,
+    "overall_knn_purity": 0.2233,
+    "silhouette_overall": -0.0426,
+    "median_val_1nn_dist": 82.811,
+    "per_class": [
+      {
+        "label": 0,
+        "class_name": "box turtle",
+        "count": 130,
+        "purity_1nn": 0.33076923076923076,
+        "purity_knn": 0.36923076923076925,
+        "silhouette": 0.040366366505622864,
+        "intra_spread_rms": 78.6567531781461,
+        "medoid_val_idx": 42
+      },
+      {
+        "label": 1,
+        "class_name": "peacock",
+        "count": 130,
+        "purity_1nn": 0.33076923076923076,
+        "purity_knn": 0.29384615384615387,
+        "silhouette": -0.024408863857388496,
+        "intra_spread_rms": 84.66642791106621,
+        "medoid_val_idx": 176
+      },
+      {
+        "label": 2,
+        "class_name": "Leonberg",
+        "count": 130,
+        "purity_1nn": 0.08461538461538462,
+        "purity_knn": 0.09538461538461539,
+        "silhouette": -0.04284166172146797,
+        "intra_spread_rms": 86.64400547401546,
+        "medoid_val_idx": 321
+      },
+      {
+        "label": 3,
+        "class_name": "Newfoundland",
+        "count": 130,
+        "purity_1nn": 0.23076923076923078,
+        "purity_knn": 0.11384615384615385,
+        "silhouette": -0.07544155418872833,
+        "intra_spread_rms": 99.02422907961665,
+        "medoid_val_idx": 435
+      },
+      {
+        "label": 4,
+        "class_name": "howler monkey",
+        "count": 130,
+        "purity_1nn": 0.16153846153846155,
+        "purity_knn": 0.15307692307692308,
+        "silhouette": -0.05662307143211365,
+        "intra_spread_rms": 91.14049761136809,
+        "medoid_val_idx": 598
+      },
+      {
+        "label": 5,
+        "class_name": "fire engine",
+        "count": 130,
+        "purity_1nn": 0.1076923076923077,
+        "purity_knn": 0.11307692307692307,
+        "silhouette": -0.07231727242469788,
+        "intra_spread_rms": 95.41240083568786,
+        "medoid_val_idx": 653
+      },
+      {
+        "label": 6,
+        "class_name": "milk can",
+        "count": 110,
+        "purity_1nn": 0.19090909090909092,
+        "purity_knn": 0.09909090909090909,
+        "silhouette": -0.09508588910102844,
+        "intra_spread_rms": 97.06782907370093,
+        "medoid_val_idx": 818
+      },
+      {
+        "label": 7,
+        "class_name": "snowplow",
+        "count": 130,
+        "purity_1nn": 0.3076923076923077,
+        "purity_knn": 0.22615384615384615,
+        "silhouette": -0.05815349891781807,
+        "intra_spread_rms": 94.93677284457608,
+        "medoid_val_idx": 978
+      },
+      {
+        "label": 8,
+        "class_name": "toilet seat",
+        "count": 130,
+        "purity_1nn": 0.46923076923076923,
+        "purity_knn": 0.3323076923076923,
+        "silhouette": -0.08964737504720688,
+        "intra_spread_rms": 98.24618010969004,
+        "medoid_val_idx": 1112
+      },
+      {
+        "label": 9,
+        "class_name": "geyser",
+        "count": 130,
+        "purity_1nn": 0.3923076923076923,
+        "purity_knn": 0.4176923076923077,
+        "silhouette": 0.040562257170677185,
+        "intra_spread_rms": 84.29173549192876,
+        "medoid_val_idx": 1160
+      }
+    ],
+    "top_overlapping_pairs": [
+      {
+        "class_a": 0,
+        "class_b": 1,
+        "name_a": "box turtle",
+        "name_b": "peacock",
+        "sym_knn_rate": 0.2203846153846154,
+        "rate_a_to_b": 0.19153846153846155,
+        "rate_b_to_a": 0.24923076923076923,
+        "count_a_to_b": 249,
+        "count_b_to_a": 324,
+        "centroid_dist": 19.92841317043927,
+        "centroid_cosine": 0.9488051595739357,
+        "closest_examples": [
+          {
+            "val_idx_a": 42,
+            "val_idx_b": 176,
+            "dist_latent": 50.21793105210563
+          },
+          {
+            "val_idx_a": 68,
+            "val_idx_b": 159,
+            "dist_latent": 53.36776209693029
+          },
+          {
+            "val_idx_a": 12,
+            "val_idx_b": 180,
+            "dist_latent": 58.267470643928135
+          }
+        ]
+      },
+      {
+        "class_a": 0,
+        "class_b": 2,
+        "name_a": "box turtle",
+        "name_b": "Leonberg",
+        "sym_knn_rate": 0.19730769230769232,
+        "rate_a_to_b": 0.04923076923076923,
+        "rate_b_to_a": 0.3453846153846154,
+        "count_a_to_b": 64,
+        "count_b_to_a": 449,
+        "centroid_dist": 16.10579038227891,
+        "centroid_cosine": 0.967716431243878,
+        "closest_examples": [
+          {
+            "val_idx_a": 42,
+            "val_idx_b": 321,
+            "dist_latent": 55.07921158425093
+          },
+          {
+            "val_idx_a": 121,
+            "val_idx_b": 384,
+            "dist_latent": 58.04897640717549
+          },
+          {
+            "val_idx_a": 68,
+            "val_idx_b": 342,
+            "dist_latent": 59.668878625993834
+          }
+        ]
+      },
+      {
+        "class_a": 0,
+        "class_b": 4,
+        "name_a": "box turtle",
+        "name_b": "howler monkey",
+        "sym_knn_rate": 0.15807692307692306,
+        "rate_a_to_b": 0.04692307692307692,
+        "rate_b_to_a": 0.2692307692307692,
+        "count_a_to_b": 61,
+        "count_b_to_a": 350,
+        "centroid_dist": 22.730134764886923,
+        "centroid_cosine": 0.9344251373154178,
+        "closest_examples": [
+          {
+            "val_idx_a": 42,
+            "val_idx_b": 598,
+            "dist_latent": 58.60886719954758
+          },
+          {
+            "val_idx_a": 68,
+            "val_idx_b": 644,
+            "dist_latent": 59.488170040587164
+          },
+          {
+            "val_idx_a": 128,
+            "val_idx_b": 632,
+            "dist_latent": 61.61985977369342
+          }
+        ]
+      }
+    ],
+    "top_separated_pairs": [
+      {
+        "class_a": 3,
+        "class_b": 9,
+        "name_a": "Newfoundland",
+        "name_b": "geyser",
+        "sym_knn_rate": 0.03307692307692307,
+        "rate_a_to_b": 0.05307692307692308,
+        "rate_b_to_a": 0.013076923076923076,
+        "count_a_to_b": 69,
+        "count_b_to_a": 17,
+        "centroid_dist": 61.01237785983256,
+        "centroid_cosine": 0.5406472767812786
+      },
+      {
+        "class_a": 4,
+        "class_b": 9,
+        "name_a": "howler monkey",
+        "name_b": "geyser",
+        "sym_knn_rate": 0.03076923076923077,
+        "rate_a_to_b": 0.04384615384615385,
+        "rate_b_to_a": 0.01769230769230769,
+        "count_a_to_b": 57,
+        "count_b_to_a": 23,
+        "centroid_dist": 55.528961906244405,
+        "centroid_cosine": 0.5972466291068643
+      },
+      {
+        "class_a": 2,
+        "class_b": 9,
+        "name_a": "Leonberg",
+        "name_b": "geyser",
+        "sym_knn_rate": 0.032692307692307694,
+        "rate_a_to_b": 0.055384615384615386,
+        "rate_b_to_a": 0.01,
+        "count_a_to_b": 72,
+        "count_b_to_a": 13,
+        "centroid_dist": 51.831688813673495,
+        "centroid_cosine": 0.6524511126576642
+      },
+      {
+        "class_a": 1,
+        "class_b": 9,
+        "name_a": "peacock",
+        "name_b": "geyser",
+        "sym_knn_rate": 0.07,
+        "rate_a_to_b": 0.07153846153846154,
+        "rate_b_to_a": 0.06846153846153846,
+        "count_a_to_b": 93,
+        "count_b_to_a": 89,
+        "centroid_dist": 47.85649996317648,
+        "centroid_cosine": 0.6969092004841176
+      },
+      {
+        "class_a": 0,
+        "class_b": 9,
+        "name_a": "box turtle",
+        "name_b": "geyser",
+        "sym_knn_rate": 0.06923076923076923,
+        "rate_a_to_b": 0.05923076923076923,
+        "rate_b_to_a": 0.07923076923076923,
+        "count_a_to_b": 77,
+        "count_b_to_a": 103,
+        "centroid_dist": 47.35792538450618,
+        "centroid_cosine": 0.6989872062124042
+      }
+    ]
+  },
+  "traversal": {
+    "mode": "std_offset",
+    "alphas": [
+      -3.0,
+      -2.25,
+      -1.5,
+      -0.75,
+      0.0,
+      0.75,
+      1.5,
+      2.25,
+      3.0
+    ],
+    "base_val_idx": 42,
+    "base_class": "box turtle",
+    "top_k_dims": 6,
+    "dims": [
+      {
+        "variance_rank": 1,
+        "dim": 117,
+        "mean": 24.8424,
+        "std": 19.8095,
+        "var": 392.4175,
+        "q05": -8.0817,
+        "q95": 56.1032,
+        "base_image_effect": {
+          "dim": 117,
+          "z_std": 19.80953025817871,
+          "z_base": 24.390586853027344,
+          "endpoint_l2": 29.90641975402832,
+          "endpoint_rmse": 0.2697887718677521,
+          "delta_rgb": [
+            -0.2112,
+            -0.2465,
+            -0.2005
+          ],
+          "delta_luminance": -0.2307
+        },
+        "population_64_effect": {
+          "dim": 117,
+          "z_std": 19.80953025817871,
+          "mean_endpoint_rmse": 0.2583,
+          "mean_delta_rgb": [
+            -0.1944,
+            -0.232,
+            -0.1839
+          ],
+          "mean_delta_luminance": -0.2153
+        }
+      },
+      {
+        "variance_rank": 2,
+        "dim": 42,
+        "mean": 9.9829,
+        "std": 12.2929,
+        "var": 151.1157,
+        "q05": -10.3195,
+        "q95": 29.8797,
+        "base_image_effect": {
+          "dim": 42,
+          "z_std": 12.292913436889648,
+          "z_base": 6.804351329803467,
+          "endpoint_l2": 14.727595329284668,
+          "endpoint_rmse": 0.13285908102989197,
+          "delta_rgb": [
+            -0.0291,
+            -0.076,
+            -0.1069
+          ],
+          "delta_luminance": -0.0655
+        },
+        "population_64_effect": {
+          "dim": 42,
+          "z_std": 12.292913436889648,
+          "mean_endpoint_rmse": 0.1369,
+          "mean_delta_rgb": [
+            -0.0315,
+            -0.0744,
+            -0.1007
+          ],
+          "mean_delta_luminance": -0.0646
+        }
+      },
+      {
+        "variance_rank": 3,
+        "dim": 80,
+        "mean": -8.699,
+        "std": 11.063,
+        "var": 122.3896,
+        "q05": -25.8455,
+        "q95": 10.4275,
+        "base_image_effect": {
+          "dim": 80,
+          "z_std": 11.062982559204102,
+          "z_base": -5.035300254821777,
+          "endpoint_l2": 12.650556564331055,
+          "endpoint_rmse": 0.11412190645933151,
+          "delta_rgb": [
+            0.0244,
+            0.0699,
+            0.0746
+          ],
+          "delta_luminance": 0.0568
+        },
+        "population_64_effect": {
+          "dim": 80,
+          "z_std": 11.062982559204102,
+          "mean_endpoint_rmse": 0.1194,
+          "mean_delta_rgb": [
+            0.0252,
+            0.0693,
+            0.0694
+          ],
+          "mean_delta_luminance": 0.0561
+        }
+      },
+      {
+        "variance_rank": 4,
+        "dim": 103,
+        "mean": 3.5893,
+        "std": 10.682,
+        "var": 114.1059,
+        "q05": -14.1841,
+        "q95": 21.1509,
+        "base_image_effect": {
+          "dim": 103,
+          "z_std": 10.682036399841309,
+          "z_base": 7.6483964920043945,
+          "endpoint_l2": 13.42116641998291,
+          "endpoint_rmse": 0.1210736483335495,
+          "delta_rgb": [
+            -0.0094,
+            -0.0174,
+            0.0474
+          ],
+          "delta_luminance": -0.0076
+        },
+        "population_64_effect": {
+          "dim": 103,
+          "z_std": 10.682036399841309,
+          "mean_endpoint_rmse": 0.1263,
+          "mean_delta_rgb": [
+            0.0027,
+            -0.0135,
+            0.0439
+          ],
+          "mean_delta_luminance": -0.0021
+        }
+      },
+      {
+        "variance_rank": 5,
+        "dim": 100,
+        "mean": -4.2519,
+        "std": 10.4344,
+        "var": 108.8759,
+        "q05": -21.4269,
+        "q95": 12.1827,
+        "base_image_effect": {
+          "dim": 100,
+          "z_std": 10.434362411499023,
+          "z_base": -1.356727957725525,
+          "endpoint_l2": 13.050333976745605,
+          "endpoint_rmse": 0.1177283376455307,
+          "delta_rgb": [
+            0.0373,
+            0.0305,
+            0.0234
+          ],
+          "delta_luminance": 0.0317
+        },
+        "population_64_effect": {
+          "dim": 100,
+          "z_std": 10.434362411499023,
+          "mean_endpoint_rmse": 0.1221,
+          "mean_delta_rgb": [
+            0.0362,
+            0.0296,
+            0.0249
+          ],
+          "mean_delta_luminance": 0.031
+        }
+      },
+      {
+        "variance_rank": 6,
+        "dim": 44,
+        "mean": 8.3788,
+        "std": 10.1715,
+        "var": 103.4594,
+        "q05": -8.4654,
+        "q95": 24.4162,
+        "base_image_effect": {
+          "dim": 44,
+          "z_std": 10.171501159667969,
+          "z_base": 7.259854316711426,
+          "endpoint_l2": 11.489215850830078,
+          "endpoint_rmse": 0.10364533960819244,
+          "delta_rgb": [
+            -0.0464,
+            -0.0549,
+            -0.0459
+          ],
+          "delta_luminance": -0.0513
+        },
+        "population_64_effect": {
+          "dim": 44,
+          "z_std": 10.171501159667969,
+          "mean_endpoint_rmse": 0.1089,
+          "mean_delta_rgb": [
+            -0.0456,
+            -0.0549,
+            -0.0455
+          ],
+          "mean_delta_luminance": -0.051
+        }
+      }
+    ]
+  },
+  "interpolations": [
+    {
+      "pair": "box turtle -> peacock",
+      "reason": "Most overlapping",
+      "val_idx_a": 42,
+      "val_idx_b": 176,
+      "endpoint_latent_dist": 50.218,
+      "midpoint_nn_dist": 25.109,
+      "midpoint_gap_ratio": 0.303,
+      "slerp_midpoint_nn_dist": 24.702,
+      "slerp_midpoint_gap_ratio": 0.298,
+      "midpoint_nearest_class": "box turtle",
+      "lerp_norm_dip": 0.9449,
+      "slerp_norm_ratio": 1.0,
+      "midpoint_edge_ratio": 0.7931,
+      "slerp_midpoint_edge_ratio": 0.8393
+    },
+    {
+      "pair": "peacock -> fire engine",
+      "reason": "Contrasting color/shape",
+      "val_idx_a": 176,
+      "val_idx_b": 653,
+      "endpoint_latent_dist": 68.028,
+      "midpoint_nn_dist": 34.014,
+      "midpoint_gap_ratio": 0.411,
+      "slerp_midpoint_nn_dist": 34.608,
+      "slerp_midpoint_gap_ratio": 0.418,
+      "midpoint_nearest_class": "fire engine",
+      "lerp_norm_dip": 0.9079,
+      "slerp_norm_ratio": 1.0,
+      "midpoint_edge_ratio": 0.7365,
+      "slerp_midpoint_edge_ratio": 0.8109
+    },
+    {
+      "pair": "geyser -> box turtle",
+      "reason": "Scene vs textured object",
+      "val_idx_a": 1160,
+      "val_idx_b": 42,
+      "endpoint_latent_dist": 69.613,
+      "midpoint_nn_dist": 31.679,
+      "midpoint_gap_ratio": 0.383,
+      "slerp_midpoint_nn_dist": 35.38,
+      "slerp_midpoint_gap_ratio": 0.427,
+      "midpoint_nearest_class": "toilet seat",
+      "lerp_norm_dip": 0.8693,
+      "slerp_norm_ratio": 1.0,
+      "midpoint_edge_ratio": 0.8028,
+      "slerp_midpoint_edge_ratio": 0.9125
+    },
+    {
+      "pair": "Newfoundland -> geyser",
+      "reason": "Most distant centroids",
+      "val_idx_a": 435,
+      "val_idx_b": 1160,
+      "endpoint_latent_dist": 106.157,
+      "midpoint_nn_dist": 38.479,
+      "midpoint_gap_ratio": 0.465,
+      "slerp_midpoint_nn_dist": 45.035,
+      "slerp_midpoint_gap_ratio": 0.544,
+      "midpoint_nearest_class": "toilet seat",
+      "lerp_norm_dip": 0.774,
+      "slerp_norm_ratio": 1.0,
+      "midpoint_edge_ratio": 0.7414,
+      "slerp_midpoint_edge_ratio": 0.9661
+    }
+  ]
+}
