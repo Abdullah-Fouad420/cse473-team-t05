@@ -1,0 +1,5 @@
+run_id,checkpoint,sha256
+run1_default,/content/drive/MyDrive/cse473/checkpoints/run1_default/last_ckpt.pt,3ccf74145c9cfbfdb108e2d94033638ca59cb9d9454e6fb76e550f6125592a7d
+run2_latent32,/content/drive/MyDrive/cse473/checkpoints/run2_latent32/last_ckpt.pt,4ffea2ea9d58cc9fdf3e22229b04e879b6837a9ebbfd4b5444cabf8338d1ec67
+run3_latent128,/content/drive/MyDrive/cse473/checkpoints/run3_latent128/last_ckpt.pt,87421f17259b02d941f54bd0238685efd3a3bde0e340aae2e84e977f40705177
+run4_denoise,/content/drive/MyDrive/cse473/checkpoints/run4_denoise/last_ckpt.pt,f2d4982242b148095428b69e9e98d9252e498254b1b0a1c417c698ab338270b7

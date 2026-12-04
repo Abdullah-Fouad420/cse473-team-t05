@@ -1,0 +1,5 @@
+run_id,change,latent_dim,noise_sigma,trainable_params,epochs,val_mse,val_psnr_db,probe_val_macro_f1,probe_val_acc,train_time_min,peak_gpu_mb,sessions,device,chosen
+run1_default,default (d=64),64,0.0,1388227,30,0.015295,18.15,45.35,46.72,0.86,563.6,1,Tesla T4,
+run2_latent32,latent size 32,32,0.0,863907,30,0.019304,17.14,44.56,45.7,0.89,555.2,1,Tesla T4,
+run3_latent128,latent size 128,128,0.0,2436867,30,0.011718,19.31,46.88,48.05,0.93,580.2,1,Tesla T4,yes
+run4_denoise,denoising (sigma=0.1),64,0.1,1388227,30,0.015328,18.15,45.69,47.03,0.92,569.3,1,Tesla T4,
