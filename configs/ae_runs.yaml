@@ -1,0 +1,19 @@
+# Step 2: controlled autoencoder study. Each run changes exactly ONE setting from the default.
+# Every run uses the same epoch budget, seed, optimiser and data order.
+defaults:
+  latent_dim: 64        # 12,288 -> 64 values (192:1 in numbers, 48:1 in bytes)
+  noise_sigma: 0.0      # Gaussian input noise std on the [0,1] scale; 0 = plain AE
+  epochs: 30
+  batch_size: 128       # 11,517 TRAIN images -> 90 steps per epoch
+  lr: 0.001             # Adam, betas (0.9, 0.999), no weight decay
+  seed: 42
+  channels: [32, 64, 128]
+
+runs:
+  run1_default: {}
+  run2_latent32:
+    latent_dim: 32
+  run3_latent128:
+    latent_dim: 128
+  run4_denoise:
+    noise_sigma: 0.1    # noisy input, CLEAN target; evaluated on clean VAL like every run

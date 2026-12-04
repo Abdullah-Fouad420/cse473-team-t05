@@ -1,0 +1,77 @@
+{
+  "winner": "run3_latent128",
+  "criterion": "highest VAL macro-F1 of fixed logistic-regression probe on frozen latents; ties within 1.0 pt broken by lower clean VAL MSE",
+  "runs_within_tie_margin": [
+    "run3_latent128"
+  ],
+  "rows": [
+    {
+      "run_id": "run1_default",
+      "change": "default (d=64)",
+      "latent_dim": 64,
+      "noise_sigma": 0.0,
+      "trainable_params": 1388227,
+      "epochs": 30,
+      "val_mse": 0.015295,
+      "val_psnr_db": 18.15,
+      "probe_val_macro_f1": 45.35,
+      "probe_val_acc": 46.72,
+      "train_time_min": 0.86,
+      "peak_gpu_mb": 563.6,
+      "sessions": 1,
+      "device": "Tesla T4",
+      "chosen": ""
+    },
+    {
+      "run_id": "run2_latent32",
+      "change": "latent size 32",
+      "latent_dim": 32,
+      "noise_sigma": 0.0,
+      "trainable_params": 863907,
+      "epochs": 30,
+      "val_mse": 0.019304,
+      "val_psnr_db": 17.14,
+      "probe_val_macro_f1": 44.56,
+      "probe_val_acc": 45.7,
+      "train_time_min": 0.89,
+      "peak_gpu_mb": 555.2,
+      "sessions": 1,
+      "device": "Tesla T4",
+      "chosen": ""
+    },
+    {
+      "run_id": "run3_latent128",
+      "change": "latent size 128",
+      "latent_dim": 128,
+      "noise_sigma": 0.0,
+      "trainable_params": 2436867,
+      "epochs": 30,
+      "val_mse": 0.011718,
+      "val_psnr_db": 19.31,
+      "probe_val_macro_f1": 46.88,
+      "probe_val_acc": 48.05,
+      "train_time_min": 0.93,
+      "peak_gpu_mb": 580.2,
+      "sessions": 1,
+      "device": "Tesla T4",
+      "chosen": "yes"
+    },
+    {
+      "run_id": "run4_denoise",
+      "change": "denoising (sigma=0.1)",
+      "latent_dim": 64,
+      "noise_sigma": 0.1,
+      "trainable_params": 1388227,
+      "epochs": 30,
+      "val_mse": 0.015328,
+      "val_psnr_db": 18.15,
+      "probe_val_macro_f1": 45.69,
+      "probe_val_acc": 47.03,
+      "train_time_min": 0.92,
+      "peak_gpu_mb": 569.3,
+      "sessions": 1,
+      "device": "Tesla T4",
+      "chosen": ""
+    }
+  ]
+}
