@@ -288,8 +288,8 @@ def plot_confused_pair_examples(
         axes = [[axes[0]], [axes[1]]]
 
     rows_meta = [
-        (sel_ab, f"True: {name_a} -> Pred: {name_b} ({len(idx_a_as_b)} total)"),
-        (sel_ba, f"True: {name_b} -> Pred: {name_a} ({len(idx_b_as_a)} total)"),
+        (sel_ab, f"True: {name_a}\nPred: {name_b} ({len(idx_a_as_b)})"),
+        (sel_ba, f"True: {name_b}\nPred: {name_a} ({len(idx_b_as_a)})"),
     ]
     for r, (indices, row_title) in enumerate(rows_meta):
         for c in range(cols):
@@ -300,10 +300,11 @@ def plot_confused_pair_examples(
                 ax.imshow(test_images[idx])
                 ax.set_title(f"idx={idx} (p={confidences[idx]:.2f})", fontsize=8)
             if c == 0:
-                ax.text(-0.08, 0.5, row_title, transform=ax.transAxes, rotation=90, va="center", ha="right", fontsize=9, fontweight="bold")
+                ax.text(-0.10, 0.5, row_title, transform=ax.transAxes, rotation=90, va="center", ha="right", fontsize=8.5, fontweight="bold")
 
     fig.suptitle(f"Most Confused Pair on TEST: {name_a} vs. {name_b}", fontsize=12, fontweight="bold")
-    fig.tight_layout()
+    fig.tight_layout(rect=[0.04, 0.0, 1.0, 0.92])
+    fig.subplots_adjust(hspace=0.35)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
