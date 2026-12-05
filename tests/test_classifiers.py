@@ -129,7 +129,7 @@ def test_frozen_modes_preserve_encoder_weights_and_bn_buffers(
     # Load through src.eval_checkpoint.build_model_from_checkpoint to verify full compatibility
     ckpt = torch.load(best_ckpt_path, map_location="cpu", weights_only=False)
     assert ckpt["model_type"] == "encoder_classifier"
-    loaded_model = build_model_from_checkpoint(ckpt)
+    loaded_model, _ = build_model_from_checkpoint(ckpt)
     loaded_enc_sd = loaded_model.encoder.state_dict()
 
     # Every single encoder parameter AND BatchNorm buffer (running_mean, running_var, num_batches_tracked)
@@ -199,7 +199,7 @@ def test_finetune_updates_encoder_and_runs_exact_step_budget_at_10pct(tmp_path: 
     assert ckpt["model_kwargs"]["head_type"] == "linear"
     assert ckpt["model_kwargs"]["latent_dim"] == 128
 
-    loaded_model = build_model_from_checkpoint(ckpt)
+    loaded_model, _ = build_model_from_checkpoint(ckpt)
     loaded_enc_sd = loaded_model.encoder.state_dict()
 
     # Confirm encoder weights actually updated during end-to-end fine-tuning
