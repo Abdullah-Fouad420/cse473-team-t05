@@ -62,3 +62,26 @@ Fit a `StandardScaler` on frozen TRAIN latents z and train a fixed logistic-regr
 ## 3. Generalization from VAL to TEST
 * **Prediction:** For all final winning models, `TEST Macro-F1` (500 images) will track within **±3–4 points** of `VAL Macro-F1` (1,280 images), with the ranking strictly preserved: `finetune (100%) > finetune (10%) ≈ frozen_mlp (100%) > frozen_linear (100%) > frozen_linear (10%)`.
 
+
+---
+
+# Step 4B predictions: Supervised Baseline, Pretrained ResNet-18 & Label Efficiency (committed before Step 4B runs)
+
+**Author:** Habib (Team T05 — Step 4B)  
+**Shared Parity Contract (with Amr's Classifier 2):** `ConvEncoder(latent_dim=128, channels=[32, 64, 128])` + `LinearProbe(128, 10)` (`1,215,818` trainable params), `[0, 1]` scale (`normalize=False`), `RandomCrop(64, padding=4, reflect) + RandomHorizontalFlip(0.5)`, `batch_size=128`, `max_steps=3000`, `eval_every_steps=100`, `early_stop_patience=5` on VAL Macro-F1.
+
+## 1. Classifier 3: Supervised Baseline (random Kaiming init, 100% labels)
+* **Prediction:** Best `VAL Macro-F1` will reach roughly **68–74%**, trailing or slightly below Amr's Fine-Tuned AE (`75.77%` VAL / `76.68%` TEST).
+* **Why:** Classifier 3 starts from random Kaiming weights and must learn all edge/texture filters and semantic boundaries from scratch inside the same 3,000-step budget, whereas Classifier 2 begins with Michelle's already-structured AE features.
+
+## 2. Classifier 3 at 10% labels (seeds 42 / 123 / 456, unchanged settings)
+* **Prediction:** `VAL Macro-F1` will drop sharply to roughly **45–55%** with larger seed variance (**SD ~ 1.5–3.0 points**), falling behind Amr's 10% Fine-Tuned AE (`60.46 ± 0.59%` VAL / `58.94 ± 0.29%` TEST) by a statistically significant margin (`|mean_A - mean_B| > max(SD_A, SD_B)`).
+* **Why:** With only ~1,151 labeled training images (~115/class) and `1,215,818` random parameters, a supervised-only CNN memorizes/overfits the small subset quickly and stops early before learning generalizable low-level filters, whereas the AE encoder already saw all 11,517 unlabeled images in Step 2.
+
+## 3. Classifier 4: ImageNet-1k Pretrained ResNet-18 (100% labels, TEST-only comparison)
+* **Prediction:** Leaked `VAL Macro-F1` will exceed **92%** (artificially inflated because ILSVRC-2012 pretraining included our TRAIN and VAL images), while honest `TEST Macro-F1` at `224×224` will sit around **86–93%** as our upper reference ceiling—outperforming native `64×64` ResNet-18 by roughly **+3–8 points** at the cost of significantly higher peak GPU VRAM and inference latency (`ms/img`).
+* **Why:** Upsampling `64×64 → 224×224` matches ResNet-18's native receptive-field scale (`7×7` feature map before GAP instead of `2×2` at `64×64`), preserving fine-grained class cues.
+
+## 4. Fig. 5: TEST Confusion Matrix & Most Confused Class Pair
+* **Prediction:** Excluding ResNet-18, Amr's Fine-Tuned AE (`75.77%` VAL Macro-F1) is expected to remain the best non-pretrained model for Fig. 5, and the most confused class pair on TEST will be **`Leonberg` (class 2) vs. `Newfoundland` (class 3)** (with **`fire engine` (class 5) vs. `snowplow` (class 7)** as a secondary candidate).
+* **Why:** At `64×64` resolution, `Leonberg` and `Newfoundland` share nearly identical giant, long-haired working-dog silhouettes, floppy ears, bushy tails, and outdoor grassy/snowy backgrounds.
