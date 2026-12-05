@@ -2,7 +2,7 @@ import argparse
 import csv
 import time
 from pathlib import Path
-from typing import Dict
+from typing import Dict, Optional, Tuple
 
 import numpy as np
 import torch
@@ -25,25 +25,49 @@ def verify_checkpoint_hash(ckpt_path: Path, csv_path: Path) -> None:
         return
 
     with open(csv_path, "r", newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            if row["filename"] == ckpt_path.name:
-                expected = row["sha256"].strip()
-                if actual != expected:
-                    raise ValueError(
-                        f"SHA-256 MISMATCH for {ckpt_path.name}!\n"
-                        f"  Expected: {expected}\n"
-                        f"  Actual:   {actual}"
-                    )
-                print(f"[OK] SHA-256 verified for {ckpt_path.name}: {actual[:16]}...")
-                return
+        rows = list(csv.DictReader(f))
 
-    print(f"[WARN] {ckpt_path.name} not listed in {csv_path}. Computed SHA-256: {actual}")
+    parent_and_name = f"{ckpt_path.parent.name}/{ckpt_path.name}"
+    matches = [
+        r for r in rows
+        if r.get("filename", "").replace("\\", "/") in (ckpt_path.name, parent_and_name)
+        or ckpt_path.as_posix().endswith(r.get("filename", "").replace("\\", "/"))
+    ]
+
+    # If multiple runs share the filename (e.g., last_ckpt.pt), disambiguate by parent folder / run_id
+    if len(matches) > 1:
+        narrowed = [r for r in matches if r.get("run_id") == ckpt_path.parent.name]
+        if narrowed:
+            matches = narrowed
+
+    if matches:
+        expected = matches[0]["sha256"].strip()
+        if actual != expected:
+            raise ValueError(
+                f"SHA-256 MISMATCH for {parent_and_name}!\n"
+                f"  Expected: {expected}\n"
+                f"  Actual:   {actual}"
+            )
+        print(f"[OK] SHA-256 verified for {parent_and_name}: {actual[:16]}...")
+        return
+
+    print(f"[WARN] {parent_and_name} not listed in {csv_path}. Computed SHA-256: {actual}")
 
 
-def build_model_from_checkpoint(ckpt: Dict) -> torch.nn.Module:
-    """Instantiate the model architecture stored in the checkpoint metadata."""
-    model_type = ckpt["model_type"]
-    kwargs = ckpt.get("model_kwargs", {})
+def build_model_from_checkpoint(
+    ckpt: Dict,
+    model_type_override: Optional[str] = None,
+    latent_dim_override: Optional[int] = None,
+) -> Tuple[torch.nn.Module, str]:
+    """Instantiate the model architecture from checkpoint metadata or CLI overrides."""
+    model_type = model_type_override or ckpt.get("model_type") or "autoencoder"
+    kwargs = dict(ckpt.get("model_kwargs", {}))
+
+    if latent_dim_override is not None:
+        kwargs["latent_dim"] = latent_dim_override
+    elif "latent_dim" not in kwargs and isinstance(ckpt.get("config"), dict):
+        if "latent_dim" in ckpt["config"]:
+            kwargs["latent_dim"] = ckpt["config"]["latent_dim"]
 
     if model_type == "autoencoder":
         model = ConvAutoencoder(**kwargs)
@@ -64,8 +88,11 @@ def build_model_from_checkpoint(ckpt: Dict) -> torch.nn.Module:
     else:
         raise ValueError(f"Unsupported model_type in checkpoint: {model_type}")
 
-    model.load_state_dict(ckpt["model_state_dict"])
-    return model
+    state = ckpt.get("model_state_dict") or ckpt.get("model")
+    if state is None:
+        raise KeyError("Checkpoint missing both 'model_state_dict' and 'model' keys.")
+    model.load_state_dict(state)
+    return model, model_type
 
 
 @torch.no_grad()
@@ -79,7 +106,6 @@ def evaluate_autoencoder(model: torch.nn.Module, loader, device: torch.device) -
         imgs = imgs.to(device, non_blocking=True)
         out = model(imgs)
         recon = out["recon"] if isinstance(out, dict) else out
-        # Mean per-pixel MSE summed over batch
         batch_mse = F.mse_loss(recon, imgs, reduction="mean").item()
         total_mse += batch_mse * imgs.size(0)
         total_samples += imgs.size(0)
@@ -127,6 +153,8 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=Path("configs/base.yaml"))
     parser.add_argument("--checkpoints-csv", type=Path, default=Path("results/checkpoints.csv"))
     parser.add_argument("--batch-size", type=int, default=128)
+    parser.add_argument("--model-type", choices=["autoencoder", "encoder_classifier", "resnet18"], default=None)
+    parser.add_argument("--latent-dim", type=int, default=None)
     parser.add_argument("--skip-hash-check", action="store_true")
     args = parser.parse_args()
 
@@ -138,11 +166,16 @@ def main() -> None:
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     ckpt = torch.load(args.checkpoint, map_location=device, weights_only=False)
-    model = build_model_from_checkpoint(ckpt).to(device)
-
-    is_ae = ckpt["model_type"] == "autoencoder"
-    default_normalize = ckpt["model_type"] not in ("autoencoder", "encoder_classifier")
+    model, model_type = build_model_from_checkpoint(
+        ckpt,
+        model_type_override=args.model_type,
+        latent_dim_override=args.latent_dim,
+    )
+    model = model.to(device)
+    is_ae = model_type == "autoencoder"
+    default_normalize = model_type not in ("autoencoder", "encoder_classifier")
     normalize = ckpt.get("extra", {}).get("normalize", default_normalize)
+
     loaders = get_dataloaders(
         cfg,
         label_fraction=1.0,
