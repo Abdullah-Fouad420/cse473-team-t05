@@ -1,0 +1,4 @@
+classifier,val_acc_100_pct,val_macro_f1_100_pct,test_acc_100_pct,test_macro_f1_100_pct,val_acc_10_pct,val_macro_f1_10_pct,test_acc_10_pct,test_macro_f1_10_pct,num_seeds_10pct,run_ids_10pct
+Classifier 1a: Frozen Linear,45.47,44.74,49.20,48.16,35.76 ± 0.72,34.97 ± 0.80,39.27 ± 1.33,38.50 ± 1.35,3,"c1a_lin_10pct_s42, c1a_lin_10pct_s123, c1a_lin_10pct_s456"
+Classifier 2: Fine-Tuned AE,76.17,75.77,77.40,76.68,61.09 ± 0.56,60.46 ± 0.59,59.93 ± 0.31,58.94 ± 0.29,3,"c2_ft_10pct_s42, c2_ft_10pct_s123, c2_ft_10pct_s456"
+Classifier 3: Supervised Baseline,75.08,74.88,77.80,77.31,59.74 ± 1.38,59.33 ± 1.25,60.73 ± 1.03,59.90 ± 1.36,3,"c3_sup_10pct_s42, c3_sup_10pct_s123, c3_sup_10pct_s456"

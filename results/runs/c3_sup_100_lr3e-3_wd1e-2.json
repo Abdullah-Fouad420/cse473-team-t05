@@ -1,0 +1,163 @@
+{
+  "run_id": "c3_sup_100_lr3e-3_wd1e-2",
+  "member": "Habib",
+  "commit_hash": "3e74654",
+  "seed": 42,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "config": {
+    "mode": "supervised_baseline",
+    "head_type": "linear",
+    "init_method": "kaiming_normal",
+    "ae_ckpt": null,
+    "latent_dim": 128,
+    "channels": [
+      32,
+      64,
+      128
+    ],
+    "num_classes": 10,
+    "hidden_dim": null,
+    "dropout": 0.0,
+    "label_fraction": 1.0,
+    "normalize": false,
+    "augment_train": true,
+    "batch_size": 128,
+    "max_steps": 3000,
+    "eval_every_steps": 100,
+    "early_stop_patience": 5,
+    "lr": 0.003,
+    "encoder_lr_mult": 1.0,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "n_train": 11517,
+    "n_val": 1280,
+    "trainable_params": 1215818,
+    "total_params": 1215818
+  },
+  "status": "completed",
+  "sessions": 1,
+  "training_time_sec": 122.57,
+  "peak_vram_mb": 129.69,
+  "history": [
+    {
+      "step": 100,
+      "train_loss": 4.1127,
+      "val_loss": 2.266476,
+      "val_acc": 0.4383,
+      "val_macro_f1": 0.4101
+    },
+    {
+      "step": 200,
+      "train_loss": 1.482934,
+      "val_loss": 1.783221,
+      "val_acc": 0.4844,
+      "val_macro_f1": 0.4886
+    },
+    {
+      "step": 300,
+      "train_loss": 1.225313,
+      "val_loss": 1.209638,
+      "val_acc": 0.6234,
+      "val_macro_f1": 0.613
+    },
+    {
+      "step": 400,
+      "train_loss": 1.07926,
+      "val_loss": 1.306946,
+      "val_acc": 0.5961,
+      "val_macro_f1": 0.5979
+    },
+    {
+      "step": 500,
+      "train_loss": 0.991751,
+      "val_loss": 1.214161,
+      "val_acc": 0.6219,
+      "val_macro_f1": 0.6202
+    },
+    {
+      "step": 600,
+      "train_loss": 0.925637,
+      "val_loss": 1.131426,
+      "val_acc": 0.6523,
+      "val_macro_f1": 0.6498
+    },
+    {
+      "step": 700,
+      "train_loss": 0.87333,
+      "val_loss": 1.037664,
+      "val_acc": 0.6562,
+      "val_macro_f1": 0.6532
+    },
+    {
+      "step": 800,
+      "train_loss": 0.845134,
+      "val_loss": 1.763031,
+      "val_acc": 0.5461,
+      "val_macro_f1": 0.523
+    },
+    {
+      "step": 900,
+      "train_loss": 0.805722,
+      "val_loss": 1.216199,
+      "val_acc": 0.6414,
+      "val_macro_f1": 0.6425
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.762147,
+      "val_loss": 0.952487,
+      "val_acc": 0.7063,
+      "val_macro_f1": 0.701
+    },
+    {
+      "step": 1100,
+      "train_loss": 0.765213,
+      "val_loss": 0.9484,
+      "val_acc": 0.707,
+      "val_macro_f1": 0.6995
+    },
+    {
+      "step": 1200,
+      "train_loss": 0.739675,
+      "val_loss": 1.058413,
+      "val_acc": 0.6898,
+      "val_macro_f1": 0.6915
+    },
+    {
+      "step": 1300,
+      "train_loss": 0.697183,
+      "val_loss": 1.019366,
+      "val_acc": 0.6758,
+      "val_macro_f1": 0.6695
+    },
+    {
+      "step": 1400,
+      "train_loss": 0.683456,
+      "val_loss": 1.481339,
+      "val_acc": 0.5945,
+      "val_macro_f1": 0.5888
+    },
+    {
+      "step": 1500,
+      "train_loss": 0.658438,
+      "val_loss": 1.356746,
+      "val_acc": 0.632,
+      "val_macro_f1": 0.6133
+    }
+  ],
+  "final_metrics": {
+    "best_step": 1000,
+    "steps_executed": 1500,
+    "epochs_completed": 16,
+    "early_stopped": true,
+    "best_val_macro_f1": 0.701,
+    "best_val_acc": 0.7063,
+    "best_val_loss": 0.952487,
+    "trainable_params": 1215818,
+    "total_params": 1215818,
+    "inference_ms_per_img": 0.032,
+    "best_checkpoint": "checkpoints\\c3_sup_100_lr3e-3_wd1e-2\\best_ckpt.pt",
+    "checkpoint_sha256": "df0613602e5ea4cf05d2adfb6c316c83264cd0b7382c727e53a0490094f44f2a"
+  },
+  "updated_at_utc": "2026-12-05T18:24:39.265088+00:00"
+}

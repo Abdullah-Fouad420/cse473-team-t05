@@ -30,6 +30,7 @@ from src.train_supervised_baseline import (
     load_npz_train_val,
     measure_inference_ms_per_img,
     register_checkpoint_safe,
+    retry_win_io,
     set_seed,
     update_run_json_test_metrics,
 )
@@ -202,6 +203,7 @@ def train_resnet_ref(
             print(f"[{run_id}] Resumed from {last_ckpt_path} at step {step} (best_val_f1={best_val_f1:.4f})")
 
     train_iter = iter(train_loader)
+    eval_count = 0
     try:
         while step < max_steps and not early_stopped:
             try:
@@ -233,6 +235,7 @@ def train_resnet_ref(
             running_samples += int(batch_y.size(0))
 
             if (step % eval_every_steps == 0) or (step == max_steps):
+                eval_count += 1
                 train_loss = running_loss / max(running_samples, 1)
                 running_loss = 0.0
                 running_samples = 0
@@ -248,14 +251,15 @@ def train_resnet_ref(
                 val_acc = val_metrics["acc"]
                 val_loss = val_metrics["loss"]
 
-                run_logger.log_step(
+                retry_win_io(
+                    run_logger.log_step,
                     {
                         "step": step,
                         "train_loss": round(train_loss, 6),
                         "val_loss": round(val_loss, 6),
                         "val_acc": round(val_acc, 4),
                         "val_macro_f1": round(val_f1, 4),
-                    }
+                    },
                 )
 
                 if val_f1 > best_val_f1:
@@ -264,7 +268,8 @@ def train_resnet_ref(
                     best_val_loss = val_loss
                     best_step = step
                     no_improve_evals = 0
-                    ckpt_mgr.save(
+                    retry_win_io(
+                        ckpt_mgr.save,
                         path=best_ckpt_path,
                         model=model,
                         optimizer=optimizer,
@@ -295,27 +300,29 @@ def train_resnet_ref(
                     if verbose:
                         print(f"[{run_id}] Early stopping at step {step}.")
 
-                ckpt_mgr.save(
-                    path=last_ckpt_path,
-                    model=model,
-                    optimizer=optimizer,
-                    epoch=epochs_completed,
-                    global_step=step,
-                    best_val_metric=best_val_f1,
-                    model_type="resnet18",
-                    model_kwargs=model_kwargs,
-                    extra={
-                        "best_val_f1": best_val_f1,
-                        "best_val_acc": best_val_acc,
-                        "best_val_loss": best_val_loss,
-                        "best_step": best_step,
-                        "no_improve_evals": no_improve_evals,
-                        "early_stopped": early_stopped,
-                        "running_loss": running_loss,
-                        "running_samples": running_samples,
-                        "scaler_state_dict": scaler.state_dict() if amp_enabled else None,
-                    },
-                )
+                if (eval_count % 5 == 0) or early_stopped or (step == max_steps):
+                    retry_win_io(
+                        ckpt_mgr.save,
+                        path=last_ckpt_path,
+                        model=model,
+                        optimizer=optimizer,
+                        epoch=epochs_completed,
+                        global_step=step,
+                        best_val_metric=best_val_f1,
+                        model_type="resnet18",
+                        model_kwargs=model_kwargs,
+                        extra={
+                            "best_val_f1": best_val_f1,
+                            "best_val_acc": best_val_acc,
+                            "best_val_loss": best_val_loss,
+                            "best_step": best_step,
+                            "no_improve_evals": no_improve_evals,
+                            "early_stopped": early_stopped,
+                            "running_loss": running_loss,
+                            "running_samples": running_samples,
+                            "scaler_state_dict": scaler.state_dict() if amp_enabled else None,
+                        },
+                    )
 
         if best_ckpt_path.is_file():
             ckpt_mgr.load(best_ckpt_path, model=model, device=str(torch_device))
@@ -328,7 +335,8 @@ def train_resnet_ref(
             preprocess_fn=preprocess_fn,
             use_amp=amp_enabled,
         )
-        ckpt_sha256 = register_checkpoint_safe(
+        ckpt_sha256 = retry_win_io(
+            register_checkpoint_safe,
             ckpt_mgr=ckpt_mgr,
             run_id=run_id,
             model_type="resnet18",
@@ -351,14 +359,14 @@ def train_resnet_ref(
             "best_checkpoint": str(best_ckpt_path),
             "checkpoint_sha256": ckpt_sha256,
         }
-        run_logger.finish(final_metrics, status="completed")
+        retry_win_io(run_logger.finish, final_metrics, status="completed")
         return {
             "run_id": run_id,
             "final_metrics": final_metrics,
             "best_ckpt_path": best_ckpt_path,
         }
     except Exception:
-        run_logger.finish({"steps_executed": step}, status="failed")
+        retry_win_io(run_logger.finish, {"steps_executed": step}, status="failed")
         raise
 
 

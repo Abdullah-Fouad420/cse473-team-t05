@@ -285,6 +285,17 @@ def measure_inference_ms_per_img(
     return round(elapsed_ms / max(total_imgs, 1), 4)
 
 
+def retry_win_io(fn: Callable[..., Any], *args: Any, retries: int = 8, **kwargs: Any) -> Any:
+    """Retry transient Windows PermissionError (WinError 32) on atomic file replaces."""
+    for attempt in range(retries):
+        try:
+            return fn(*args, **kwargs)
+        except PermissionError:
+            if attempt == retries - 1:
+                raise
+            time.sleep(0.05 * (attempt + 1))
+
+
 def register_checkpoint_safe(
     ckpt_mgr: CheckpointManager,
     run_id: str,
@@ -336,7 +347,7 @@ def update_run_json_test_metrics(
     tmp_path = run_json_path.with_suffix(".json.tmp")
     with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(record, f, indent=2)
-    os.replace(tmp_path, run_json_path)
+    retry_win_io(os.replace, tmp_path, run_json_path)
 
 
 def train_supervised_baseline(
@@ -486,6 +497,7 @@ def train_supervised_baseline(
             print(f"[{run_id}] Resumed from {last_ckpt_path} at step {step} (best_val_f1={best_val_f1:.4f})")
 
     train_iter = iter(train_loader)
+    eval_count = 0
     try:
         while step < max_steps and not early_stopped:
             try:
@@ -511,6 +523,7 @@ def train_supervised_baseline(
             running_samples += int(batch_y.size(0))
 
             if (step % eval_every_steps == 0) or (step == max_steps):
+                eval_count += 1
                 train_loss = running_loss / max(running_samples, 1)
                 running_loss = 0.0
                 running_samples = 0
@@ -520,14 +533,15 @@ def train_supervised_baseline(
                 val_acc = val_metrics["acc"]
                 val_loss = val_metrics["loss"]
 
-                run_logger.log_step(
+                retry_win_io(
+                    run_logger.log_step,
                     {
                         "step": step,
                         "train_loss": round(train_loss, 6),
                         "val_loss": round(val_loss, 6),
                         "val_acc": round(val_acc, 4),
                         "val_macro_f1": round(val_f1, 4),
-                    }
+                    },
                 )
 
                 if val_f1 > best_val_f1:
@@ -536,7 +550,8 @@ def train_supervised_baseline(
                     best_val_loss = val_loss
                     best_step = step
                     no_improve_evals = 0
-                    ckpt_mgr.save(
+                    retry_win_io(
+                        ckpt_mgr.save,
                         path=best_ckpt_path,
                         model=model,
                         optimizer=optimizer,
@@ -568,32 +583,35 @@ def train_supervised_baseline(
                     if verbose:
                         print(f"[{run_id}] Early stopping at step {step}.")
 
-                ckpt_mgr.save(
-                    path=last_ckpt_path,
-                    model=model,
-                    optimizer=optimizer,
-                    epoch=epochs_completed,
-                    global_step=step,
-                    best_val_metric=best_val_f1,
-                    model_type="encoder_classifier",
-                    model_kwargs=model_kwargs,
-                    extra={
-                        "best_val_f1": best_val_f1,
-                        "best_val_acc": best_val_acc,
-                        "best_val_loss": best_val_loss,
-                        "best_step": best_step,
-                        "no_improve_evals": no_improve_evals,
-                        "early_stopped": early_stopped,
-                        "running_loss": running_loss,
-                        "running_samples": running_samples,
-                    },
-                )
+                if (eval_count % 5 == 0) or early_stopped or (step == max_steps):
+                    retry_win_io(
+                        ckpt_mgr.save,
+                        path=last_ckpt_path,
+                        model=model,
+                        optimizer=optimizer,
+                        epoch=epochs_completed,
+                        global_step=step,
+                        best_val_metric=best_val_f1,
+                        model_type="encoder_classifier",
+                        model_kwargs=model_kwargs,
+                        extra={
+                            "best_val_f1": best_val_f1,
+                            "best_val_acc": best_val_acc,
+                            "best_val_loss": best_val_loss,
+                            "best_step": best_step,
+                            "no_improve_evals": no_improve_evals,
+                            "early_stopped": early_stopped,
+                            "running_loss": running_loss,
+                            "running_samples": running_samples,
+                        },
+                    )
 
         if best_ckpt_path.is_file():
             ckpt_mgr.load(best_ckpt_path, model=model, device=str(torch_device))
         model.eval()
         inf_ms = measure_inference_ms_per_img(model, val_loader, torch_device, min_batches=100)
-        ckpt_sha256 = register_checkpoint_safe(
+        ckpt_sha256 = retry_win_io(
+            register_checkpoint_safe,
             ckpt_mgr=ckpt_mgr,
             run_id=run_id,
             model_type="encoder_classifier",
@@ -615,14 +633,14 @@ def train_supervised_baseline(
             "best_checkpoint": str(best_ckpt_path),
             "checkpoint_sha256": ckpt_sha256,
         }
-        run_logger.finish(final_metrics, status="completed")
+        retry_win_io(run_logger.finish, final_metrics, status="completed")
         return {
             "run_id": run_id,
             "final_metrics": final_metrics,
             "best_ckpt_path": best_ckpt_path,
         }
     except Exception:
-        run_logger.finish({"steps_executed": step}, status="failed")
+        retry_win_io(run_logger.finish, {"steps_executed": step}, status="failed")
         raise
 
 
