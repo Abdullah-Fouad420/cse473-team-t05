@@ -39,3 +39,26 @@
 Fit a `StandardScaler` on frozen TRAIN latents z and train a fixed logistic-regression probe (`C=1.0`, `solver="lbfgs"`, `max_iter=1000`, `random_state=42`) on TRAIN. Score **macro-F1 on VAL**. The run with the **highest VAL macro-F1** wins. If two runs are within **1.0 point**, the run with the **lower clean VAL MSE** wins.
 
 **Why:** choosing by MSE alone automatically favours d = 128, because a wider bottleneck keeps more detail. The encoder is reused for latent analysis and classification, so the criterion should measure how useful the code is. Macro-F1 also weighs the smaller class 6 (milk can: 987 TRAIN / 110 VAL) equally with the others.
+
+---
+
+# Step 4A predictions: 10% label-efficiency study (committed before 10% runs)
+
+**Author:** Amr (Team T05 — Step 4A)  
+**Pre-trained backbone:** Michelle's winning Step 2 Autoencoder (`run3_latent128`, `latent_dim=128`, SHA-256 `87421f17259b02d941f54bd0238685efd3a3bde0e340aae2e84e977f40705177`).  
+**100%-label VAL winners (locked hyperparameters reused unchanged at 10%):**
+- **Classifier 1a (`frozen_linear`):** `lr=3e-4`, `weight_decay=1e-4` (`VAL Macro-F1 = 44.74%`, `VAL Acc = 45.47%`)
+- **Classifier 1b (`frozen_mlp`, 100% only):** `hidden_dim=256`, `lr=1e-3`, `dropout=0.4`, `weight_decay=1e-4` (`VAL Macro-F1 = 53.14%`, `VAL Acc = 53.36%`)
+- **Classifier 2 (`finetune`):** `lr=1e-3`, `encoder_lr_mult=1.0`, `weight_decay=1e-4` (`VAL Macro-F1 = 75.77%`, `VAL Acc = 76.17%`)
+
+## 1. Frozen Linear Probe at 10% labels (`frozen_linear`, seeds 42 / 123 / 456)
+* **Prediction:** `VAL Macro-F1` drops only mildly relative to 100% labels — landing around **38–42%** (a drop of **~3–7 points**) with low variance across seeds (**SD ≤ 1.5 points**).
+* **Why:** With only `1,290` trainable weights on fixed 128-D latents (which already absorbed all 11,517 unlabeled images during Step 2), a linear head has very low overfitting capacity even on 1,151 labeled images (~115/class).
+
+## 2. End-to-End Fine-Tuned AE at 10% labels (`finetune`, seeds 42 / 123 / 456)
+* **Prediction:** `VAL Macro-F1` drops noticeably from 75.77% down to roughly **50–58%** (a drop of **~18–25 points**), with moderate seed variance (**SD ~ 1.5–3.0 points**), yet still decisively outperforms the 10% frozen linear probe by **+10 to +16 points** — and should also outperform a same-architecture CNN trained from random scratch (Habib's Classifier 3) at 10% labels.
+* **Why:** Fine-tuning updates all `1,215,818` parameters; with only 1,151 labeled images and the same 3,000-step budget, the encoder will overfit faster and trigger early stopping earlier than at 100% labels. However, starting from Michelle's pre-trained edge/texture filters plus shared `RandomCrop`/`RandomHorizontalFlip` augmentations prevents early collapse and gives a strong head start over random initialization.
+
+## 3. Generalization from VAL to TEST
+* **Prediction:** For all final winning models, `TEST Macro-F1` (500 images) will track within **±3–4 points** of `VAL Macro-F1` (1,280 images), with the ranking strictly preserved: `finetune (100%) > finetune (10%) ≈ frozen_mlp (100%) > frozen_linear (100%) > frozen_linear (10%)`.
+

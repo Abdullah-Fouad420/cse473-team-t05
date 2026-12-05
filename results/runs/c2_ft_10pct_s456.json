@@ -1,0 +1,182 @@
+{
+  "run_id": "c2_ft_10pct_s456",
+  "member": "Amr",
+  "commit_hash": "5e0e1d8",
+  "seed": 456,
+  "gpu": "Quadro T1000",
+  "config": {
+    "mode": "finetune",
+    "head_type": "linear",
+    "ae_ckpt": "C:\\Users\\Royal\\Documents\\GitHub\\cse473-team-t05\\checkpoints\\run3_latent128\\last_ckpt.pt",
+    "latent_dim": 128,
+    "channels": [
+      32,
+      64,
+      128
+    ],
+    "num_classes": 10,
+    "hidden_dim": null,
+    "dropout": 0.0,
+    "label_fraction": 0.1,
+    "normalize": false,
+    "augment_train": true,
+    "batch_size": 128,
+    "max_steps": 3000,
+    "eval_every_steps": 100,
+    "early_stop_patience": 5,
+    "lr": 0.001,
+    "encoder_lr_mult": 1.0,
+    "weight_decay": 0.0001,
+    "seed": 456,
+    "n_train": 1151,
+    "n_val": 1280,
+    "trainable_params": 1215818,
+    "total_params": 1215818
+  },
+  "status": "completed",
+  "sessions": 1,
+  "training_time_sec": 136.3,
+  "peak_vram_mb": 208.19,
+  "history": [
+    {
+      "step": 100,
+      "train_loss": 1.76767,
+      "val_loss": 1.796298,
+      "val_acc": 0.4766,
+      "val_macro_f1": 0.4756
+    },
+    {
+      "step": 200,
+      "train_loss": 0.822644,
+      "val_loss": 1.811776,
+      "val_acc": 0.5266,
+      "val_macro_f1": 0.5288
+    },
+    {
+      "step": 300,
+      "train_loss": 0.549245,
+      "val_loss": 1.748909,
+      "val_acc": 0.5852,
+      "val_macro_f1": 0.5807
+    },
+    {
+      "step": 400,
+      "train_loss": 0.368281,
+      "val_loss": 2.101563,
+      "val_acc": 0.5813,
+      "val_macro_f1": 0.5741
+    },
+    {
+      "step": 500,
+      "train_loss": 0.269593,
+      "val_loss": 2.196553,
+      "val_acc": 0.5867,
+      "val_macro_f1": 0.5849
+    },
+    {
+      "step": 600,
+      "train_loss": 0.194601,
+      "val_loss": 2.498837,
+      "val_acc": 0.5914,
+      "val_macro_f1": 0.5825
+    },
+    {
+      "step": 700,
+      "train_loss": 0.197469,
+      "val_loss": 2.8401,
+      "val_acc": 0.5469,
+      "val_macro_f1": 0.537
+    },
+    {
+      "step": 800,
+      "train_loss": 0.121593,
+      "val_loss": 2.723552,
+      "val_acc": 0.5945,
+      "val_macro_f1": 0.5893
+    },
+    {
+      "step": 900,
+      "train_loss": 0.093857,
+      "val_loss": 3.010021,
+      "val_acc": 0.5844,
+      "val_macro_f1": 0.5758
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.114644,
+      "val_loss": 3.063696,
+      "val_acc": 0.5805,
+      "val_macro_f1": 0.5745
+    },
+    {
+      "step": 1100,
+      "train_loss": 0.102386,
+      "val_loss": 3.170848,
+      "val_acc": 0.5922,
+      "val_macro_f1": 0.5864
+    },
+    {
+      "step": 1200,
+      "train_loss": 0.096757,
+      "val_loss": 3.48047,
+      "val_acc": 0.5734,
+      "val_macro_f1": 0.5684
+    },
+    {
+      "step": 1300,
+      "train_loss": 0.05502,
+      "val_loss": 3.168853,
+      "val_acc": 0.6156,
+      "val_macro_f1": 0.61
+    },
+    {
+      "step": 1400,
+      "train_loss": 0.035837,
+      "val_loss": 3.404723,
+      "val_acc": 0.5953,
+      "val_macro_f1": 0.5916
+    },
+    {
+      "step": 1500,
+      "train_loss": 0.069804,
+      "val_loss": 3.734426,
+      "val_acc": 0.5797,
+      "val_macro_f1": 0.5707
+    },
+    {
+      "step": 1600,
+      "train_loss": 0.103075,
+      "val_loss": 3.577118,
+      "val_acc": 0.6109,
+      "val_macro_f1": 0.6061
+    },
+    {
+      "step": 1700,
+      "train_loss": 0.082483,
+      "val_loss": 4.20829,
+      "val_acc": 0.5656,
+      "val_macro_f1": 0.5519
+    },
+    {
+      "step": 1800,
+      "train_loss": 0.073019,
+      "val_loss": 3.680989,
+      "val_acc": 0.6117,
+      "val_macro_f1": 0.6095
+    }
+  ],
+  "final_metrics": {
+    "best_step": 1300,
+    "steps_executed": 1800,
+    "epochs_completed": 199,
+    "early_stopped": true,
+    "best_val_macro_f1": 0.61,
+    "best_val_acc": 0.6156,
+    "best_val_loss": 3.168853,
+    "trainable_params": 1215818,
+    "total_params": 1215818,
+    "best_checkpoint": "C:\\Users\\Royal\\Documents\\GitHub\\cse473-team-t05\\checkpoints\\c2_ft_10pct_s456\\best_ckpt.pt",
+    "checkpoint_sha256": "9972f92c5f98d60bac7a5e0aef3c7d27dfc7eb0841e1eced7d8af21bc110a38b"
+  },
+  "updated_at_utc": "2026-12-05T00:22:33.504812+00:00"
+}

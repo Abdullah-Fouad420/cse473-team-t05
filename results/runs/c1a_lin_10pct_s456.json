@@ -1,0 +1,203 @@
+{
+  "run_id": "c1a_lin_10pct_s456",
+  "member": "Amr",
+  "commit_hash": "5e0e1d8",
+  "seed": 456,
+  "gpu": "Quadro T1000",
+  "config": {
+    "mode": "frozen_linear",
+    "head_type": "linear",
+    "ae_ckpt": "C:\\Users\\Royal\\Documents\\GitHub\\cse473-team-t05\\checkpoints\\run3_latent128\\last_ckpt.pt",
+    "latent_dim": 128,
+    "channels": [
+      32,
+      64,
+      128
+    ],
+    "num_classes": 10,
+    "hidden_dim": null,
+    "dropout": 0.0,
+    "label_fraction": 0.1,
+    "normalize": false,
+    "augment_train": false,
+    "batch_size": 128,
+    "max_steps": 3000,
+    "eval_every_steps": 100,
+    "early_stop_patience": 5,
+    "lr": 0.0003,
+    "encoder_lr_mult": 0.0,
+    "weight_decay": 0.0001,
+    "seed": 456,
+    "n_train": 1151,
+    "n_val": 1280,
+    "trainable_params": 1290,
+    "total_params": 1215818
+  },
+  "status": "completed",
+  "sessions": 1,
+  "training_time_sec": 8.16,
+  "peak_vram_mb": 22.05,
+  "history": [
+    {
+      "step": 100,
+      "train_loss": 5.862982,
+      "val_loss": 4.56075,
+      "val_acc": 0.1898,
+      "val_macro_f1": 0.1853
+    },
+    {
+      "step": 200,
+      "train_loss": 3.476124,
+      "val_loss": 3.57527,
+      "val_acc": 0.2461,
+      "val_macro_f1": 0.2427
+    },
+    {
+      "step": 300,
+      "train_loss": 2.512429,
+      "val_loss": 3.148424,
+      "val_acc": 0.2812,
+      "val_macro_f1": 0.2759
+    },
+    {
+      "step": 400,
+      "train_loss": 2.006128,
+      "val_loss": 2.89824,
+      "val_acc": 0.3023,
+      "val_macro_f1": 0.2971
+    },
+    {
+      "step": 500,
+      "train_loss": 1.715802,
+      "val_loss": 2.739137,
+      "val_acc": 0.3172,
+      "val_macro_f1": 0.3124
+    },
+    {
+      "step": 600,
+      "train_loss": 1.523716,
+      "val_loss": 2.632953,
+      "val_acc": 0.332,
+      "val_macro_f1": 0.3263
+    },
+    {
+      "step": 700,
+      "train_loss": 1.39242,
+      "val_loss": 2.561624,
+      "val_acc": 0.3391,
+      "val_macro_f1": 0.3332
+    },
+    {
+      "step": 800,
+      "train_loss": 1.303181,
+      "val_loss": 2.516791,
+      "val_acc": 0.3391,
+      "val_macro_f1": 0.3329
+    },
+    {
+      "step": 900,
+      "train_loss": 1.231847,
+      "val_loss": 2.488994,
+      "val_acc": 0.3461,
+      "val_macro_f1": 0.3393
+    },
+    {
+      "step": 1000,
+      "train_loss": 1.181122,
+      "val_loss": 2.469989,
+      "val_acc": 0.343,
+      "val_macro_f1": 0.3355
+    },
+    {
+      "step": 1100,
+      "train_loss": 1.143655,
+      "val_loss": 2.465994,
+      "val_acc": 0.3461,
+      "val_macro_f1": 0.339
+    },
+    {
+      "step": 1200,
+      "train_loss": 1.113381,
+      "val_loss": 2.460849,
+      "val_acc": 0.35,
+      "val_macro_f1": 0.3428
+    },
+    {
+      "step": 1300,
+      "train_loss": 1.087859,
+      "val_loss": 2.467445,
+      "val_acc": 0.3484,
+      "val_macro_f1": 0.3414
+    },
+    {
+      "step": 1400,
+      "train_loss": 1.070948,
+      "val_loss": 2.474398,
+      "val_acc": 0.3453,
+      "val_macro_f1": 0.3388
+    },
+    {
+      "step": 1500,
+      "train_loss": 1.052946,
+      "val_loss": 2.48316,
+      "val_acc": 0.3492,
+      "val_macro_f1": 0.3423
+    },
+    {
+      "step": 1600,
+      "train_loss": 1.041408,
+      "val_loss": 2.492643,
+      "val_acc": 0.3516,
+      "val_macro_f1": 0.3435
+    },
+    {
+      "step": 1700,
+      "train_loss": 1.026534,
+      "val_loss": 2.509134,
+      "val_acc": 0.35,
+      "val_macro_f1": 0.3427
+    },
+    {
+      "step": 1800,
+      "train_loss": 1.020091,
+      "val_loss": 2.523399,
+      "val_acc": 0.3484,
+      "val_macro_f1": 0.3418
+    },
+    {
+      "step": 1900,
+      "train_loss": 1.010719,
+      "val_loss": 2.535862,
+      "val_acc": 0.3484,
+      "val_macro_f1": 0.3411
+    },
+    {
+      "step": 2000,
+      "train_loss": 1.0039,
+      "val_loss": 2.552101,
+      "val_acc": 0.3477,
+      "val_macro_f1": 0.3411
+    },
+    {
+      "step": 2100,
+      "train_loss": 0.997901,
+      "val_loss": 2.567363,
+      "val_acc": 0.3469,
+      "val_macro_f1": 0.3396
+    }
+  ],
+  "final_metrics": {
+    "best_step": 1600,
+    "steps_executed": 2100,
+    "epochs_completed": 233,
+    "early_stopped": true,
+    "best_val_macro_f1": 0.3435,
+    "best_val_acc": 0.3516,
+    "best_val_loss": 2.492643,
+    "trainable_params": 1290,
+    "total_params": 1215818,
+    "best_checkpoint": "C:\\Users\\Royal\\Documents\\GitHub\\cse473-team-t05\\checkpoints\\c1a_lin_10pct_s456\\best_ckpt.pt",
+    "checkpoint_sha256": "70413cd34821d1d0f8da9ce25e342d67fd2d6ca5b2ab310364d0ba974a878b5c"
+  },
+  "updated_at_utc": "2026-12-05T00:16:38.172331+00:00"
+}

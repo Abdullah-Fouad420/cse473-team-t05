@@ -1,0 +1,149 @@
+{
+  "backbone": "run3_latent128",
+  "device": "Quadro T1000",
+  "winners_100pct": {
+    "frozen_linear": "c1a_lin_100_lr3e-4_wd1e-4",
+    "frozen_mlp": "c1b_mlp_100_h256_lr1e-3_d0.4",
+    "finetune": "c2_ft_100_lr1e-3_m1.0_wd1e-4"
+  },
+  "runs_10pct": {
+    "frozen_linear": [
+      "c1a_lin_10pct_s42",
+      "c1a_lin_10pct_s123",
+      "c1a_lin_10pct_s456"
+    ],
+    "finetune": [
+      "c2_ft_10pct_s42",
+      "c2_ft_10pct_s123",
+      "c2_ft_10pct_s456"
+    ]
+  },
+  "summary_rows": [
+    {
+      "model": "Classifier 1a: Frozen Linear (100%)",
+      "label_fraction": "100%",
+      "seeds": "1 (42)",
+      "trainable_params": 1290,
+      "val_macro_f1": "44.74",
+      "val_acc": "45.47",
+      "test_macro_f1": "48.16",
+      "test_acc": "49.20",
+      "train_time_s": "11.3",
+      "peak_vram_mb": "22.1",
+      "inference_ms_per_img": "0.7446",
+      "winning_run_id": "c1a_lin_100_lr3e-4_wd1e-4"
+    },
+    {
+      "model": "Classifier 1b: Frozen MLP (100%)",
+      "label_fraction": "100%",
+      "seeds": "1 (42)",
+      "trainable_params": 35594,
+      "val_macro_f1": "53.14",
+      "val_acc": "53.36",
+      "test_macro_f1": "54.20",
+      "test_acc": "54.80",
+      "train_time_s": "6.4",
+      "peak_vram_mb": "22.8",
+      "inference_ms_per_img": "0.2135",
+      "winning_run_id": "c1b_mlp_100_h256_lr1e-3_d0.4"
+    },
+    {
+      "model": "Classifier 2: Fine-Tuned AE (100%)",
+      "label_fraction": "100%",
+      "seeds": "1 (42)",
+      "trainable_params": 1215818,
+      "val_macro_f1": "75.77",
+      "val_acc": "76.17",
+      "test_macro_f1": "76.68",
+      "test_acc": "77.40",
+      "train_time_s": "201.9",
+      "peak_vram_mb": "208.2",
+      "inference_ms_per_img": "0.1636",
+      "winning_run_id": "c2_ft_100_lr1e-3_m1.0_wd1e-4"
+    },
+    {
+      "model": "Classifier 1a: Frozen Linear (10%)",
+      "label_fraction": "10%",
+      "seeds": "3 (42, 123, 456)",
+      "trainable_params": 1290,
+      "val_macro_f1": "34.97 \u00b1 0.80",
+      "val_acc": "35.76 \u00b1 0.72",
+      "test_macro_f1": "38.50 \u00b1 1.35",
+      "test_acc": "39.27 \u00b1 1.33",
+      "train_time_s": "6.3",
+      "peak_vram_mb": "22.1",
+      "inference_ms_per_img": "0.1585",
+      "winning_run_id": "c1a_lin_10pct_s42, c1a_lin_10pct_s123, c1a_lin_10pct_s456"
+    },
+    {
+      "model": "Classifier 2: Fine-Tuned AE (10%)",
+      "label_fraction": "10%",
+      "seeds": "3 (42, 123, 456)",
+      "trainable_params": 1215818,
+      "val_macro_f1": "60.46 \u00b1 0.59",
+      "val_acc": "61.09 \u00b1 0.56",
+      "test_macro_f1": "58.94 \u00b1 0.29",
+      "test_acc": "59.93 \u00b1 0.31",
+      "train_time_s": "118.2",
+      "peak_vram_mb": "208.2",
+      "inference_ms_per_img": "0.1590",
+      "winning_run_id": "c2_ft_10pct_s42, c2_ft_10pct_s123, c2_ft_10pct_s456"
+    }
+  ],
+  "test_results": {
+    "c1a_lin_100_lr3e-4_wd1e-4": {
+      "top1_accuracy": 0.492,
+      "macro_f1": 0.4816,
+      "num_samples": 500,
+      "inference_ms_per_img": 0.7446
+    },
+    "c1b_mlp_100_h256_lr1e-3_d0.4": {
+      "top1_accuracy": 0.548,
+      "macro_f1": 0.542,
+      "num_samples": 500,
+      "inference_ms_per_img": 0.2135
+    },
+    "c2_ft_100_lr1e-3_m1.0_wd1e-4": {
+      "top1_accuracy": 0.774,
+      "macro_f1": 0.7668,
+      "num_samples": 500,
+      "inference_ms_per_img": 0.1636
+    },
+    "c1a_lin_10pct_s42": {
+      "top1_accuracy": 0.384,
+      "macro_f1": 0.3723,
+      "num_samples": 500,
+      "inference_ms_per_img": 0.1677
+    },
+    "c1a_lin_10pct_s123": {
+      "top1_accuracy": 0.408,
+      "macro_f1": 0.3992,
+      "num_samples": 500,
+      "inference_ms_per_img": 0.1543
+    },
+    "c1a_lin_10pct_s456": {
+      "top1_accuracy": 0.386,
+      "macro_f1": 0.3834,
+      "num_samples": 500,
+      "inference_ms_per_img": 0.1536
+    },
+    "c2_ft_10pct_s42": {
+      "top1_accuracy": 0.6,
+      "macro_f1": 0.5909,
+      "num_samples": 500,
+      "inference_ms_per_img": 0.1472
+    },
+    "c2_ft_10pct_s123": {
+      "top1_accuracy": 0.602,
+      "macro_f1": 0.5912,
+      "num_samples": 500,
+      "inference_ms_per_img": 0.1676
+    },
+    "c2_ft_10pct_s456": {
+      "top1_accuracy": 0.596,
+      "macro_f1": 0.5861,
+      "num_samples": 500,
+      "inference_ms_per_img": 0.1622
+    }
+  }
+}

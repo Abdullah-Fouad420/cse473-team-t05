@@ -1,0 +1,175 @@
+{
+  "run_id": "c1a_lin_100_lr1e-3_wd0",
+  "member": "Amr",
+  "commit_hash": "8a2bc93",
+  "seed": 42,
+  "gpu": "Quadro T1000",
+  "config": {
+    "mode": "frozen_linear",
+    "head_type": "linear",
+    "ae_ckpt": "C:\\Users\\Royal\\Documents\\GitHub\\cse473-team-t05\\checkpoints\\run3_latent128\\last_ckpt.pt",
+    "latent_dim": 128,
+    "channels": [
+      32,
+      64,
+      128
+    ],
+    "num_classes": 10,
+    "hidden_dim": null,
+    "dropout": 0.0,
+    "label_fraction": 1.0,
+    "normalize": false,
+    "augment_train": false,
+    "batch_size": 128,
+    "max_steps": 3000,
+    "eval_every_steps": 100,
+    "early_stop_patience": 5,
+    "lr": 0.001,
+    "encoder_lr_mult": 0.0,
+    "weight_decay": 0.0,
+    "seed": 42,
+    "n_train": 11517,
+    "n_val": 1280,
+    "trainable_params": 1290,
+    "total_params": 1215818
+  },
+  "status": "completed",
+  "sessions": 1,
+  "training_time_sec": 6.32,
+  "peak_vram_mb": 22.05,
+  "history": [
+    {
+      "step": 100,
+      "train_loss": 4.186207,
+      "val_loss": 2.78873,
+      "val_acc": 0.3375,
+      "val_macro_f1": 0.331
+    },
+    {
+      "step": 200,
+      "train_loss": 2.338048,
+      "val_loss": 2.130954,
+      "val_acc": 0.3719,
+      "val_macro_f1": 0.3694
+    },
+    {
+      "step": 300,
+      "train_loss": 1.865456,
+      "val_loss": 1.843684,
+      "val_acc": 0.4,
+      "val_macro_f1": 0.3913
+    },
+    {
+      "step": 400,
+      "train_loss": 1.672912,
+      "val_loss": 1.767898,
+      "val_acc": 0.4281,
+      "val_macro_f1": 0.4156
+    },
+    {
+      "step": 500,
+      "train_loss": 1.628408,
+      "val_loss": 1.756904,
+      "val_acc": 0.4242,
+      "val_macro_f1": 0.4025
+    },
+    {
+      "step": 600,
+      "train_loss": 1.604395,
+      "val_loss": 1.728317,
+      "val_acc": 0.4305,
+      "val_macro_f1": 0.4238
+    },
+    {
+      "step": 700,
+      "train_loss": 1.591847,
+      "val_loss": 1.703577,
+      "val_acc": 0.4391,
+      "val_macro_f1": 0.4293
+    },
+    {
+      "step": 800,
+      "train_loss": 1.58914,
+      "val_loss": 1.696198,
+      "val_acc": 0.4539,
+      "val_macro_f1": 0.4395
+    },
+    {
+      "step": 900,
+      "train_loss": 1.579269,
+      "val_loss": 1.708078,
+      "val_acc": 0.4375,
+      "val_macro_f1": 0.4265
+    },
+    {
+      "step": 1000,
+      "train_loss": 1.569012,
+      "val_loss": 1.709714,
+      "val_acc": 0.4422,
+      "val_macro_f1": 0.4282
+    },
+    {
+      "step": 1100,
+      "train_loss": 1.585967,
+      "val_loss": 1.701829,
+      "val_acc": 0.4477,
+      "val_macro_f1": 0.4278
+    },
+    {
+      "step": 1200,
+      "train_loss": 1.583811,
+      "val_loss": 1.675766,
+      "val_acc": 0.4523,
+      "val_macro_f1": 0.4456
+    },
+    {
+      "step": 1300,
+      "train_loss": 1.577023,
+      "val_loss": 1.697814,
+      "val_acc": 0.4328,
+      "val_macro_f1": 0.4142
+    },
+    {
+      "step": 1400,
+      "train_loss": 1.570866,
+      "val_loss": 1.698184,
+      "val_acc": 0.4523,
+      "val_macro_f1": 0.4442
+    },
+    {
+      "step": 1500,
+      "train_loss": 1.579453,
+      "val_loss": 1.731095,
+      "val_acc": 0.4313,
+      "val_macro_f1": 0.4142
+    },
+    {
+      "step": 1600,
+      "train_loss": 1.580444,
+      "val_loss": 1.703999,
+      "val_acc": 0.4391,
+      "val_macro_f1": 0.4384
+    },
+    {
+      "step": 1700,
+      "train_loss": 1.58425,
+      "val_loss": 1.699287,
+      "val_acc": 0.45,
+      "val_macro_f1": 0.4415
+    }
+  ],
+  "final_metrics": {
+    "best_step": 1200,
+    "steps_executed": 1700,
+    "epochs_completed": 18,
+    "early_stopped": true,
+    "best_val_macro_f1": 0.4456,
+    "best_val_acc": 0.4523,
+    "best_val_loss": 1.675766,
+    "trainable_params": 1290,
+    "total_params": 1215818,
+    "best_checkpoint": "C:\\Users\\Royal\\Documents\\GitHub\\cse473-team-t05\\checkpoints\\c1a_lin_100_lr1e-3_wd0\\best_ckpt.pt",
+    "checkpoint_sha256": "e63d68b3ae2572bd48d878778ff703b8ee71768752f88afc69ff12fbe53d93c1"
+  },
+  "updated_at_utc": "2026-12-04T23:53:40.245581+00:00"
+}

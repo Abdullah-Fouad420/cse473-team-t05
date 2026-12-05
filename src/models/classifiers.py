@@ -16,11 +16,18 @@ class LinearProbe(nn.Module):
 class MLPProbe(nn.Module):
     """1-hidden-layer MLP on frozen latent vector z: (B, D) -> (B, 10)."""
 
-    def __init__(self, latent_dim: int, hidden_dim: int = 128, num_classes: int = 10):
+    def __init__(
+        self,
+        latent_dim: int,
+        hidden_dim: int = 128,
+        num_classes: int = 10,
+        dropout: float = 0.0,
+    ):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(latent_dim, hidden_dim),
             nn.ReLU(inplace=True),
+            nn.Dropout(p=dropout),
             nn.Linear(hidden_dim, num_classes),
         )
 

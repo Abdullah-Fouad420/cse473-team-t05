@@ -173,13 +173,15 @@ def main() -> None:
     )
     model = model.to(device)
     is_ae = model_type == "autoencoder"
+    default_normalize = model_type not in ("autoencoder", "encoder_classifier")
+    normalize = ckpt.get("extra", {}).get("normalize", default_normalize)
 
     loaders = get_dataloaders(
         cfg,
         label_fraction=1.0,
         batch_size=args.batch_size,
         augment_train=False,
-        normalize=not is_ae,
+        normalize=normalize,
         num_workers=0,
     )
     loader = loaders[args.split]
