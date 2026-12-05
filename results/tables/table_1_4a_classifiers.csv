@@ -1,0 +1,6 @@
+model,label_fraction,seeds,trainable_params,val_macro_f1,val_acc,test_macro_f1,test_acc,train_time_s,peak_vram_mb,inference_ms_per_img,winning_run_id
+Classifier 1a: Frozen Linear (100%),100%,1 (42),1290,44.74,45.47,48.16,49.20,11.3,22.1,0.7446,c1a_lin_100_lr3e-4_wd1e-4
+Classifier 1b: Frozen MLP (100%),100%,1 (42),35594,53.14,53.36,54.20,54.80,6.4,22.8,0.2135,c1b_mlp_100_h256_lr1e-3_d0.4
+Classifier 2: Fine-Tuned AE (100%),100%,1 (42),1215818,75.77,76.17,76.68,77.40,201.9,208.2,0.1636,c2_ft_100_lr1e-3_m1.0_wd1e-4
+Classifier 1a: Frozen Linear (10%),10%,"3 (42, 123, 456)",1290,34.97 ± 0.80,35.76 ± 0.72,38.50 ± 1.35,39.27 ± 1.33,6.3,22.1,0.1585,"c1a_lin_10pct_s42, c1a_lin_10pct_s123, c1a_lin_10pct_s456"
+Classifier 2: Fine-Tuned AE (10%),10%,"3 (42, 123, 456)",1215818,60.46 ± 0.59,61.09 ± 0.56,58.94 ± 0.29,59.93 ± 0.31,118.2,208.2,0.1590,"c2_ft_10pct_s42, c2_ft_10pct_s123, c2_ft_10pct_s456"
