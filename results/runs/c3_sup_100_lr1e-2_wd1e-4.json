@@ -1,0 +1,177 @@
+{
+  "run_id": "c3_sup_100_lr1e-2_wd1e-4",
+  "member": "Habib",
+  "commit_hash": "3e74654",
+  "seed": 42,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "config": {
+    "mode": "supervised_baseline",
+    "head_type": "linear",
+    "init_method": "kaiming_normal",
+    "ae_ckpt": null,
+    "latent_dim": 128,
+    "channels": [
+      32,
+      64,
+      128
+    ],
+    "num_classes": 10,
+    "hidden_dim": null,
+    "dropout": 0.0,
+    "label_fraction": 1.0,
+    "normalize": false,
+    "augment_train": true,
+    "batch_size": 128,
+    "max_steps": 3000,
+    "eval_every_steps": 100,
+    "early_stop_patience": 5,
+    "lr": 0.01,
+    "encoder_lr_mult": 1.0,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "n_train": 11517,
+    "n_val": 1280,
+    "trainable_params": 1215818,
+    "total_params": 1215818
+  },
+  "status": "completed",
+  "sessions": 1,
+  "training_time_sec": 144.59,
+  "peak_vram_mb": 129.69,
+  "history": [
+    {
+      "step": 100,
+      "train_loss": 8.440585,
+      "val_loss": 1.817045,
+      "val_acc": 0.4437,
+      "val_macro_f1": 0.4257
+    },
+    {
+      "step": 200,
+      "train_loss": 1.445512,
+      "val_loss": 1.512165,
+      "val_acc": 0.4906,
+      "val_macro_f1": 0.4821
+    },
+    {
+      "step": 300,
+      "train_loss": 1.311567,
+      "val_loss": 1.570287,
+      "val_acc": 0.5273,
+      "val_macro_f1": 0.5133
+    },
+    {
+      "step": 400,
+      "train_loss": 1.229498,
+      "val_loss": 1.346622,
+      "val_acc": 0.5586,
+      "val_macro_f1": 0.5358
+    },
+    {
+      "step": 500,
+      "train_loss": 1.139763,
+      "val_loss": 1.298294,
+      "val_acc": 0.5797,
+      "val_macro_f1": 0.5616
+    },
+    {
+      "step": 600,
+      "train_loss": 1.079889,
+      "val_loss": 1.658236,
+      "val_acc": 0.4992,
+      "val_macro_f1": 0.4938
+    },
+    {
+      "step": 700,
+      "train_loss": 1.028764,
+      "val_loss": 2.045039,
+      "val_acc": 0.418,
+      "val_macro_f1": 0.4081
+    },
+    {
+      "step": 800,
+      "train_loss": 0.987666,
+      "val_loss": 9.080612,
+      "val_acc": 0.1508,
+      "val_macro_f1": 0.1053
+    },
+    {
+      "step": 900,
+      "train_loss": 0.954971,
+      "val_loss": 1.172829,
+      "val_acc": 0.6094,
+      "val_macro_f1": 0.598
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.907038,
+      "val_loss": 1.025399,
+      "val_acc": 0.6742,
+      "val_macro_f1": 0.6706
+    },
+    {
+      "step": 1100,
+      "train_loss": 0.914716,
+      "val_loss": 1.665946,
+      "val_acc": 0.5188,
+      "val_macro_f1": 0.5198
+    },
+    {
+      "step": 1200,
+      "train_loss": 0.868749,
+      "val_loss": 1.005016,
+      "val_acc": 0.6813,
+      "val_macro_f1": 0.6859
+    },
+    {
+      "step": 1300,
+      "train_loss": 0.832344,
+      "val_loss": 1.236138,
+      "val_acc": 0.6148,
+      "val_macro_f1": 0.6103
+    },
+    {
+      "step": 1400,
+      "train_loss": 0.812308,
+      "val_loss": 1.542775,
+      "val_acc": 0.5719,
+      "val_macro_f1": 0.5673
+    },
+    {
+      "step": 1500,
+      "train_loss": 0.801333,
+      "val_loss": 1.780379,
+      "val_acc": 0.5203,
+      "val_macro_f1": 0.5137
+    },
+    {
+      "step": 1600,
+      "train_loss": 0.792597,
+      "val_loss": 2.347949,
+      "val_acc": 0.4031,
+      "val_macro_f1": 0.3931
+    },
+    {
+      "step": 1700,
+      "train_loss": 0.79621,
+      "val_loss": 1.115627,
+      "val_acc": 0.6547,
+      "val_macro_f1": 0.6584
+    }
+  ],
+  "final_metrics": {
+    "best_step": 1200,
+    "steps_executed": 1700,
+    "epochs_completed": 18,
+    "early_stopped": true,
+    "best_val_macro_f1": 0.6859,
+    "best_val_acc": 0.6813,
+    "best_val_loss": 1.005016,
+    "trainable_params": 1215818,
+    "total_params": 1215818,
+    "inference_ms_per_img": 0.0332,
+    "best_checkpoint": "checkpoints\\c3_sup_100_lr1e-2_wd1e-4\\best_ckpt.pt",
+    "checkpoint_sha256": "08ecc530d561d3f14e6bb2fc9edb61d6d5fa5ad62227a1d39aa73c92b1675b5d"
+  },
+  "updated_at_utc": "2026-12-05T18:27:37.193928+00:00"
+}

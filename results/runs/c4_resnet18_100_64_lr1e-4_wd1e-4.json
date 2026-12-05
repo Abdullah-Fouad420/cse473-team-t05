@@ -1,0 +1,102 @@
+{
+  "run_id": "c4_resnet18_100_64_lr1e-4_wd1e-4",
+  "member": "Habib",
+  "commit_hash": "3e74654",
+  "seed": 42,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "config": {
+    "mode": "pretrained_resnet18",
+    "backbone": "resnet18",
+    "pretrained_weights": "IMAGENET1K_V1",
+    "val_leaked": true,
+    "compare_on": "test_only",
+    "input_size": 64,
+    "num_classes": 10,
+    "label_fraction": 1.0,
+    "normalize": "imagenet",
+    "augment_train": true,
+    "amp": true,
+    "batch_size": 128,
+    "max_steps": 3000,
+    "eval_every_steps": 100,
+    "early_stop_patience": 5,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "n_train": 11517,
+    "n_val": 1280,
+    "trainable_params": 11181642,
+    "total_params": 11181642
+  },
+  "status": "completed",
+  "sessions": 1,
+  "training_time_sec": 109.08,
+  "peak_vram_mb": 327.61,
+  "history": [
+    {
+      "step": 100,
+      "train_loss": 0.635249,
+      "val_loss": 0.319897,
+      "val_acc": 0.9031,
+      "val_macro_f1": 0.9024
+    },
+    {
+      "step": 200,
+      "train_loss": 0.222716,
+      "val_loss": 0.270989,
+      "val_acc": 0.9211,
+      "val_macro_f1": 0.92
+    },
+    {
+      "step": 300,
+      "train_loss": 0.147278,
+      "val_loss": 0.279647,
+      "val_acc": 0.9125,
+      "val_macro_f1": 0.9118
+    },
+    {
+      "step": 400,
+      "train_loss": 0.091759,
+      "val_loss": 0.257329,
+      "val_acc": 0.9125,
+      "val_macro_f1": 0.9113
+    },
+    {
+      "step": 500,
+      "train_loss": 0.061886,
+      "val_loss": 0.28481,
+      "val_acc": 0.9203,
+      "val_macro_f1": 0.9194
+    },
+    {
+      "step": 600,
+      "train_loss": 0.04993,
+      "val_loss": 0.289768,
+      "val_acc": 0.9141,
+      "val_macro_f1": 0.9129
+    },
+    {
+      "step": 700,
+      "train_loss": 0.035544,
+      "val_loss": 0.299387,
+      "val_acc": 0.9117,
+      "val_macro_f1": 0.9109
+    }
+  ],
+  "final_metrics": {
+    "best_step": 200,
+    "steps_executed": 700,
+    "epochs_completed": 7,
+    "early_stopped": true,
+    "best_val_macro_f1": 0.92,
+    "best_val_acc": 0.9211,
+    "best_val_loss": 0.270989,
+    "val_leaked": true,
+    "trainable_params": 11181642,
+    "total_params": 11181642,
+    "inference_ms_per_img": 0.0933,
+    "best_checkpoint": "checkpoints\\c4_resnet18_100_64_lr1e-4_wd1e-4\\best_ckpt.pt",
+    "checkpoint_sha256": "e780f9b10840cc1e5b14f4b780c3af2eac7425397596193cbbac47fdd41b7cad"
+  },
+  "updated_at_utc": "2026-12-05T19:12:02.613345+00:00"
+}
