@@ -1,0 +1,170 @@
+{
+  "selected_run_id": "vae_c2_ft_100_lr1e-3_m1.0_wd1e-4",
+  "val_macro_f1": 76.31,
+  "test_top1_acc": 77.4,
+  "test_macro_f1": 76.78,
+  "per_class_f1": {
+    "box turtle": 79.25,
+    "peacock": 67.44,
+    "Leonberg": 83.19,
+    "Newfoundland": 73.08,
+    "howler monkey": 80.37,
+    "fire engine": 80.77,
+    "milk can": 55.0,
+    "snowplow": 86.6,
+    "toilet seat": 71.15,
+    "geyser": 90.91
+  },
+  "confusion_matrix": [
+    [
+      42,
+      1,
+      1,
+      0,
+      3,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      29,
+      1,
+      2,
+      7,
+      2,
+      4,
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      1,
+      47,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      5,
+      38,
+      2,
+      0,
+      1,
+      1,
+      0,
+      2
+    ],
+    [
+      1,
+      1,
+      1,
+      4,
+      43,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      1,
+      0,
+      1,
+      0,
+      42,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      4,
+      4,
+      2,
+      8,
+      22,
+      0,
+      9,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      42,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      4,
+      3,
+      0,
+      0,
+      3,
+      2,
+      37,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      45
+    ]
+  ],
+  "confused_pair": {
+    "symmetric_pair": {
+      "class_a": 6,
+      "class_b": 8,
+      "name_a": "milk can",
+      "name_b": "toilet seat",
+      "a_predicted_as_b": 9,
+      "b_predicted_as_a": 3,
+      "total_mutual_errors": 12
+    },
+    "directed_top_error": {
+      "true_class": 6,
+      "pred_class": 8,
+      "true_name": "milk can",
+      "pred_name": "toilet seat",
+      "count": 9
+    },
+    "per_class_recall": {
+      "box turtle": 0.84,
+      "peacock": 0.58,
+      "Leonberg": 0.94,
+      "Newfoundland": 0.76,
+      "howler monkey": 0.86,
+      "fire engine": 0.84,
+      "milk can": 0.44,
+      "snowplow": 0.84,
+      "toilet seat": 0.74,
+      "geyser": 0.9
+    }
+  }
+}
