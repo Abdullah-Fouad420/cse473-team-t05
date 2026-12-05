@@ -12,9 +12,11 @@ CODE_EXTS: Set[str] = {".py", ".sh", ".yaml", ".yml", ".toml", ".cfg", ".ini"}
 
 # Add teammates' emails here (including GitHub noreply emails) -> canonical name
 AUTHOR_ALIASES: Dict[str, str] = {
-    # Example:
-    # "abdullah@example.com": "Abdullah",
-    # "12345+Abdullah-Fouad420@users.noreply.github.com": "Abdullah",
+    "abdullah.mahmoud.fouad@gmail.com": "Abdullah Fouad",
+    "abdulrhmanmohammed.600@gmail.com": "Abdulrhman Khalifa",
+    "alimah.152005@gmail.com": "Ali Habib",
+    "amrhisham343@gmail.com": "Amr Sakr",
+    "youssefmicheal123@gmail.com": "Youssef Michael",
 }
 
 
