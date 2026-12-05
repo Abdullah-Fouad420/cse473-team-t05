@@ -1,0 +1,13 @@
+{
+  "criterion": "highest VAL linear-probe Macro-F1 (tie-break: lowest clean VAL MSE)",
+  "winner_run_id": "vae_run5_beta4",
+  "latent_dim": 128,
+  "beta": 4.0,
+  "checkpoint_path": "checkpoints\\vae\\vae_run5_beta4\\last_ckpt.pt",
+  "checkpoint_sha256": "0bdbc2bddeed38c393acd05a369d880236d9c48e05c8775bed8fd0af4d22dce1",
+  "probe_val_macro_f1_pct": 51.69,
+  "final_val_mse": 0.021871,
+  "final_val_psnr_db": 16.601,
+  "final_val_kl": 23.4367,
+  "final_active_units": 116
+}

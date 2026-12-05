@@ -1,0 +1,24 @@
+# Step 2 (VAE Track): Controlled 5-run beta-VAE study.
+# Matches configs/ae_runs.yaml defaults for strict AE vs. VAE parity.
+defaults:
+  latent_dim: 64
+  beta: 1.0
+  kl_warmup_epochs: 5
+  epochs: 30
+  batch_size: 128
+  lr: 0.001
+  seed: 42
+  channels: [32, 64, 128]
+
+runs:
+  vae_run1_default: {}
+  vae_run2_latent32:
+    latent_dim: 32
+  vae_run3_latent128:
+    latent_dim: 128
+  vae_run4_beta025:
+    latent_dim: 128
+    beta: 0.25
+  vae_run5_beta4:
+    latent_dim: 128
+    beta: 4.0
