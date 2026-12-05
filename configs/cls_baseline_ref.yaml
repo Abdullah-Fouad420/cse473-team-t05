@@ -1,0 +1,53 @@
+# Step 4B Configuration: Classifier 3 (Supervised Baseline) & Classifier 4 (Pretrained ResNet-18)
+# Owner: Habib (CSE473 Milestone 1 — Team T05)
+
+base_config: "configs/base.yaml"
+
+# Exact parity contract shared with Amr's Classifier 2 (Fine-Tuned AE Encoder)
+parity:
+  latent_dim: 128
+  channels: [32, 64, 128]
+  head_type: "linear"
+  num_classes: 10
+  normalize: false          # Keeps inputs in [0, 1] identical to Classifier 2
+  augment_train: true       # RandomCrop(64, padding=4, reflect) + RandomHorizontalFlip(0.5)
+  batch_size: 128
+  max_steps: 3000           # Step budget (not epochs) for 100% vs 10% parity
+  eval_every_steps: 100
+  early_stop_patience: 5    # Stop after 5 evals without VAL Macro-F1 improvement
+  low_label_seeds: [42, 123, 456]
+
+# Classifier 3: Supervised Baseline (random Kaiming init, <= 8 trials at 100%, 3 seeds at 10%)
+supervised_baseline:
+  member: "Habib"
+  init_method: "kaiming_normal"
+  trials:
+    - { run_id: "c3_sup_100_lr3e-4_wd1e-4", lr: 3.0e-4, weight_decay: 1.0e-4 }
+    - { run_id: "c3_sup_100_lr3e-4_wd1e-2", lr: 3.0e-4, weight_decay: 1.0e-2 }
+    - { run_id: "c3_sup_100_lr1e-3_wd1e-4", lr: 1.0e-3, weight_decay: 1.0e-4 }
+    - { run_id: "c3_sup_100_lr1e-3_wd1e-2", lr: 1.0e-3, weight_decay: 1.0e-2 }
+    - { run_id: "c3_sup_100_lr3e-3_wd1e-4", lr: 3.0e-3, weight_decay: 1.0e-4 }
+    - { run_id: "c3_sup_100_lr3e-3_wd1e-2", lr: 3.0e-3, weight_decay: 1.0e-2 }
+    - { run_id: "c3_sup_100_lr1e-2_wd1e-4", lr: 1.0e-2, weight_decay: 1.0e-4 }
+    - { run_id: "c3_sup_100_lr1e-2_wd1e-2", lr: 1.0e-2, weight_decay: 1.0e-2 }
+
+# Classifier 4: Pretrained Reference (ImageNet-1k ResNet-18, 100% only, <= 8 trials, TEST-only comparison)
+pretrained_resnet18:
+  member: "Habib"
+  model_name: "resnet18"
+  weights: "IMAGENET1K_V1"
+  num_classes: 10
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
+  amp: true
+  trials:
+    # 6 trials upsampling 64x64 -> 224x224 (preserves native receptive field for true ceiling)
+    - { run_id: "c4_resnet18_100_224_lr5e-5_wd1e-4", input_size: 224, lr: 5.0e-5, weight_decay: 1.0e-4 }
+    - { run_id: "c4_resnet18_100_224_lr5e-5_wd1e-2", input_size: 224, lr: 5.0e-5, weight_decay: 1.0e-2 }
+    - { run_id: "c4_resnet18_100_224_lr1e-4_wd1e-4", input_size: 224, lr: 1.0e-4, weight_decay: 1.0e-4 }
+    - { run_id: "c4_resnet18_100_224_lr1e-4_wd1e-2", input_size: 224, lr: 1.0e-4, weight_decay: 1.0e-2 }
+    - { run_id: "c4_resnet18_100_224_lr3e-4_wd1e-4", input_size: 224, lr: 3.0e-4, weight_decay: 1.0e-4 }
+    - { run_id: "c4_resnet18_100_224_lr3e-4_wd1e-2", input_size: 224, lr: 3.0e-4, weight_decay: 1.0e-2 }
+    # 2 ablation trials feeding native 64x64 directly (documents accuracy vs VRAM vs latency trade-off)
+    - { run_id: "c4_resnet18_100_64_lr1e-4_wd1e-4",  input_size: 64,  lr: 1.0e-4, weight_decay: 1.0e-4 }
+    - { run_id: "c4_resnet18_100_64_lr3e-4_wd1e-4",  input_size: 64,  lr: 3.0e-4, weight_decay: 1.0e-4 }
