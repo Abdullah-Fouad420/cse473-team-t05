@@ -2,7 +2,8 @@ import argparse
 import csv
 import time
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+from typing import Callable, Dict, Optional, Tuple
+
 
 import numpy as np
 import torch
@@ -16,7 +17,8 @@ from src.models.autoencoder import ConvAutoencoder, ConvEncoder
 from src.models.classifiers import EncoderClassifier, LinearProbe, MLPProbe
 from src.utils.tracking import compute_sha256
 
-
+IMAGENET_MEAN = (0.485, 0.456, 0.406)
+IMAGENET_STD = (0.229, 0.224, 0.225)
 def verify_checkpoint_hash(ckpt_path: Path, csv_path: Path) -> None:
     """Verify ckpt_path's SHA-256 against results/checkpoints.csv."""
     actual = compute_sha256(ckpt_path)
@@ -119,7 +121,12 @@ def evaluate_autoencoder(model: torch.nn.Module, loader, device: torch.device) -
 
 
 @torch.no_grad()
-def evaluate_classifier(model: torch.nn.Module, loader, device: torch.device) -> Dict[str, float]:
+def evaluate_classifier(
+    model: torch.nn.Module,
+    loader,
+    device: torch.device,
+    preprocess_fn: Optional[Callable[[torch.Tensor], torch.Tensor]] = None,
+) -> Dict[str, float]:
     model.eval()
     all_preds = []
     all_targets = []
@@ -127,6 +134,8 @@ def evaluate_classifier(model: torch.nn.Module, loader, device: torch.device) ->
     t0 = time.perf_counter()
     for imgs, labels in loader:
         imgs = imgs.to(device, non_blocking=True)
+        if preprocess_fn is not None:
+            imgs = preprocess_fn(imgs)
         logits = model(imgs)
         preds = logits.argmax(dim=1).cpu().numpy()
         all_preds.append(preds)
@@ -173,8 +182,24 @@ def main() -> None:
     )
     model = model.to(device)
     is_ae = model_type == "autoencoder"
-    default_normalize = model_type not in ("autoencoder", "encoder_classifier")
-    normalize = ckpt.get("extra", {}).get("normalize", default_normalize)
+    preprocess_fn = None
+    if model_type == "resnet18":
+        normalize = False
+        input_size = int(
+            ckpt.get("model_kwargs", {}).get("input_size")
+            or ckpt.get("extra", {}).get("input_size")
+            or 224
+        )
+        mean_t = torch.tensor(IMAGENET_MEAN, device=device, dtype=torch.float32).view(1, 3, 1, 1)
+        std_t = torch.tensor(IMAGENET_STD, device=device, dtype=torch.float32).view(1, 3, 1, 1)
+
+        def preprocess_fn(x: torch.Tensor) -> torch.Tensor:
+            if x.shape[-2] != input_size or x.shape[-1] != input_size:
+                x = F.interpolate(x, size=(input_size, input_size), mode="bilinear", align_corners=False)
+            return (x - mean_t) / std_t
+    else:
+        default_normalize = model_type not in ("autoencoder", "encoder_classifier")
+        normalize = ckpt.get("extra", {}).get("normalize", default_normalize)
 
     loaders = get_dataloaders(
         cfg,
@@ -189,7 +214,7 @@ def main() -> None:
     metrics = (
         evaluate_autoencoder(model, loader, device)
         if is_ae
-        else evaluate_classifier(model, loader, device)
+        else evaluate_classifier(model, loader, device, preprocess_fn=preprocess_fn)
     )
     print(f"=== Evaluation ({args.split.upper()}) — {args.checkpoint.name} ===")
     for k, v in metrics.items():
