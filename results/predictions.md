@@ -85,3 +85,22 @@ Fit a `StandardScaler` on frozen TRAIN latents z and train a fixed logistic-regr
 ## 4. Fig. 5: TEST Confusion Matrix & Most Confused Class Pair
 * **Prediction:** Excluding ResNet-18, Amr's Fine-Tuned AE (`75.77%` VAL Macro-F1) is expected to remain the best non-pretrained model for Fig. 5, and the most confused class pair on TEST will be **`Leonberg` (class 2) vs. `Newfoundland` (class 3)** (with **`fire engine` (class 5) vs. `snowplow` (class 7)** as a secondary candidate).
 * **Why:** At `64×64` resolution, `Leonberg` and `Newfoundland` share nearly identical giant, long-haired working-dog silhouettes, floppy ears, bushy tails, and outdoor grassy/snowy backgrounds.
+
+
+---
+
+# Milestone 2 — Step 4 predictions: Convolutional VAE-GAN (committed before training)
+
+**Author:** Abdulrhman M. Abdulkhalek (Khalifa — Team T05, Step 4)  
+**Branch:** `feat/m2-step4-vaegan`  
+**Carried-Over M1 VAE Checkpoint:** `vae_run5_beta4` (`latent_dim=128`, `beta=4.0`, `checkpoints/vae/vae_run5_beta4/last_ckpt.pt`, SHA-256 `0bdbc2bddeed38c393acd05a369d880236d9c48e05c8775bed8fd0af4d22dce1`).  
+**Justification:** `vae_run5_beta4` is Team T05's official M1 VAE selection winner (`results/vae/vae_selection.json`), achieving the highest linear-probe `VAL Macro-F1 = 51.69%`, `VAL MSE = 0.021871` (`PSNR = 16.601 dB`), `KL = 23.4367`, and `116 / 128` active latent units. Carrying this exact checkpoint forward guarantees consistency across Steps 3, 4, and 5.
+
+## 1. Failure Modes Without Stabilization
+* **Early Discriminator Dominance (`fail_d_dominance`):** With no spectral normalization, no label smoothing, and an aggressive discriminator learning rate (`lr_d = 1e-3 > lr_g = 2e-4`), the CNN discriminator will rapidly separate real `64x64` TRAIN images from slightly blurry VAE reconstructions. We predict `D_loss -> 0`, `P(real) -> 1.0`, and `P(fake) -> 0.0` within the first 2–3 epochs, starving the generator of useful gradients.
+* **High-`lambda` Adversarial Instability (`fail_high_lambda`):** Setting `lambda_adv = 50.0` with no warmup and equal LRs (`5e-4`) will overwhelm the reconstruction + KL terms, causing oscillating `D_loss`/`G_loss` and degraded VAL reconstruction MSE.
+
+## 2. Stabilized VAE-GAN (`stable_sn_ttur`)
+* **Stabilization Path:** Spectral normalization on all `Conv2d`/`Linear` layers of `ConvDiscriminator`, one-sided label smoothing (`0.9` for real targets), Two Time-Scale Update Rule (TTUR: `lr_g = 2e-4`, `lr_d = 1e-4`), and a 5-epoch linear warmup of `lambda_adv` from `0 -> 5.0`. Strictly **zero** pretrained networks in any loss (no VGG perceptual loss, no LPIPS).
+* **Prediction:** `D_loss` will stay healthy and non-zero throughout all 20 epochs (roughly `0.4–1.4`), with `P(real)` and `P(fake)` remaining well-separated without collapsing to `1.0`/`0.0`.
+* **VAE vs. VAE-GAN Trade-off:** Because adversarial loss penalizes blurriness rather than strict per-pixel L2 error, we predict the stabilized VAE-GAN will have **slightly higher VAL per-pixel MSE** than the M1 VAE (`0.021871`), while producing **visibly sharper edges/textures** in side-by-side VAL reconstructions (Fig. 5) and class-conditional samples (Fig. 4).
