@@ -93,6 +93,7 @@ def build_train_val_loaders(
         shuffle=True,
         num_workers=num_workers,
         pin_memory=pin_memory,
+        persistent_workers=num_workers > 0,
         generator=generator,
     )
     val_loader = DataLoader(
@@ -101,6 +102,7 @@ def build_train_val_loaders(
         shuffle=False,
         num_workers=num_workers,
         pin_memory=pin_memory,
+        persistent_workers=num_workers > 0,
     )
     return train_loader, val_loader, len(train_ds), len(val_ds)
 
