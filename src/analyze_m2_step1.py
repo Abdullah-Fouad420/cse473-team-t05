@@ -20,6 +20,7 @@ from matplotlib.patches import FancyBboxPatch
 import torch
 
 from src.train_m2_classifier import evaluate_m2_checkpoint
+from src.utils.tracking import compute_sha256
 
 ARCH_ORDER = ["small_resnet", "small_mobilenetv2", "small_vit"]
 ARCH_LABELS = {
@@ -158,8 +159,19 @@ def analyze_step1(
                 ckpt_path = fallback
             else:
                 raise FileNotFoundError(
-                    f"Missing winning checkpoint for {rid}: checked {ckpt_path} and {fallback}"
+                    f"Missing winning checkpoint for {rid}: checked {ckpt_path} and {fallback}. "
+                    f"Ensure {rid}/best_ckpt.pt is uploaded to Google Drive ci_project/checkpoints/."
                 )
+
+        # Verify SHA-256 matches logged hash before running single-use TEST evaluation
+        expected_sha = fm.get("checkpoint_sha256")
+        if expected_sha:
+            actual_sha = compute_sha256(ckpt_path)
+            if actual_sha != expected_sha:
+                raise ValueError(
+                    f"SHA-256 mismatch for {ckpt_path}: expected {expected_sha}, got {actual_sha}"
+                )
+            print(f"[SHA-256 OK]  {rid}: {actual_sha[:16]}...")
 
         tr = evaluate_m2_checkpoint(
             ckpt_path=ckpt_path,
