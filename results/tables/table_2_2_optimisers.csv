@@ -1,0 +1,19 @@
+row_type,run_id,optimiser,library_defaults,lr,seed,status,best_step,steps_executed,val_acc_pct,val_macro_f1_pct,steps_to_90pct_best_val_acc,train_time_sec,peak_vram_mb,gpu,test_acc_pct,test_macro_f1_pct,notes
+sweep,m2_s2_sgd_nesterov_lr1e-2_s42,SGD + Nesterov,"mom=0.9, nesterov=True, wd=0",1e-2,42,completed,2400,2900,78.83,78.54,1000,617.6,1301.2,Quadro RTX 3000,-,-,Early stop @ 2900
+sweep,m2_s2_sgd_nesterov_lr3e-2_s42,SGD + Nesterov,"mom=0.9, nesterov=True, wd=0",3e-2,42,completed,2400,2900,86.56,86.45,1200,625.7,1300.9,Quadro RTX 3000,-,-,Early stop @ 2900
+sweep,m2_s2_sgd_nesterov_lr1e-1_s42,SGD + Nesterov,"mom=0.9, nesterov=True, wd=0",1e-1,42,completed,2800,3000,90.16,90.06,900,646.0,1300.9,Quadro RTX 3000,-,-,Optimiser best
+sweep,m2_s2_rmsprop_lr3e-4_s42,RMSprop,"alpha=0.99, eps=1e-8, mom=0, wd=0",3e-4,42,completed,3000,3000,86.25,86.17,1400,662.5,1300.9,Quadro RTX 3000,-,-,-
+sweep,m2_s2_rmsprop_lr1e-3_s42,RMSprop,"alpha=0.99, eps=1e-8, mom=0, wd=0",1e-3,42,completed,2900,3000,89.14,89.05,1000,664.1,1300.9,Quadro RTX 3000,-,-,-
+sweep,m2_s2_rmsprop_lr3e-3_s42,RMSprop,"alpha=0.99, eps=1e-8, mom=0, wd=0",3e-3,42,completed,2700,3000,89.61,89.54,900,661.9,1300.9,Quadro RTX 3000,-,-,Optimiser best
+sweep,m2_s2_adam_lr1e-3_s42,Adam,"betas=(0.9,0.999), eps=1e-8, wd=0",1e-3,42,completed,2400,2900,89.06,88.94,1200,642.5,1311.6,Quadro RTX 3000,-,-,Early stop @ 2900
+sweep,m2_s2_adam_lr3e-3_s42,Adam,"betas=(0.9,0.999), eps=1e-8, wd=0",3e-3,42,completed,2400,2900,89.69,89.64,1100,632.1,1311.6,Quadro RTX 3000,-,-,Early stop @ 2900
+sweep,m2_s2_adam_lr1e-2_s42,Adam,"betas=(0.9,0.999), eps=1e-8, wd=0",1e-2,42,completed,2700,3000,89.92,89.82,1000,647.4,1311.6,Quadro RTX 3000,-,-,Optimiser best
+sweep,m2_s2_nadam_lr1e-3_s42,NAdam,"betas=(0.9,0.999), mom_decay=4e-3, wd=0",1e-3,42,completed,2600,3000,89.69,89.62,900,648.8,1311.6,Quadro RTX 3000,-,-,-
+sweep,m2_s2_nadam_lr3e-3_s42,NAdam,"betas=(0.9,0.999), mom_decay=4e-3, wd=0",3e-3,42,completed,2600,3000,90.62,90.59,1100,649.5,1311.6,Quadro RTX 3000,89.60,89.56,OVERALL WINNER (3-seed confirmed)
+sweep,m2_s2_nadam_lr1e-2_s42,NAdam,"betas=(0.9,0.999), mom_decay=4e-3, wd=0",1e-2,42,completed,2700,3000,90.55,90.41,900,648.6,1311.6,Quadro RTX 3000,-,-,-
+sweep,m2_s2_adamw_lr1e-3_s42,AdamW,"betas=(0.9,0.999), eps=1e-8, wd=0.01",1e-3,42,completed,2600,3000,89.45,89.35,1000,649.4,1311.6,Quadro RTX 3000,-,-,-
+sweep,m2_s2_adamw_lr3e-3_s42,AdamW,"betas=(0.9,0.999), eps=1e-8, wd=0.01",3e-3,42,completed,3000,3000,89.92,89.83,700,648.8,1311.6,Quadro RTX 3000,-,-,-
+sweep,m2_s2_adamw_lr1e-2_s42,AdamW,"betas=(0.9,0.999), eps=1e-8, wd=0.01",1e-2,42,completed,2800,3000,90.62,90.54,1100,658.6,1311.6,Quadro RTX 3000,-,-,Optimiser best
+confirm_seed,m2_s2_nadam_lr3e-3_s123,NAdam,"betas=(0.9,0.999), mom_decay=4e-3, wd=0",3e-3,123,completed,1300,1800,87.19,87.06,1000,390.4,1311.6,Quadro RTX 3000,-,-,3-seed confirmation
+confirm_seed,m2_s2_nadam_lr3e-3_s456,NAdam,"betas=(0.9,0.999), mom_decay=4e-3, wd=0",3e-3,456,completed,1200,1700,86.80,86.67,900,368.6,1311.6,Quadro RTX 3000,-,-,3-seed confirmation
+winner_3seed_summary,m2_s2_nadam_lr3e-3_3seed,NAdam,"betas=(0.9,0.999), mom_decay=4e-3, wd=0",3e-3,42/123/456,summary,,,88.20 ± 2.10,88.11 ± 2.16,1000 ± 100,469.5 ± 156.2,1311.6,Quadro RTX 3000,89.60,89.56,3-seed mean ± SD; TEST from single best seed (m2_s2_nadam_lr3e-3_s42)
