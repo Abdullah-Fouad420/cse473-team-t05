@@ -104,3 +104,22 @@ Fit a `StandardScaler` on frozen TRAIN latents z and train a fixed logistic-regr
 * **Stabilization Path:** Spectral normalization on all `Conv2d`/`Linear` layers of `ConvDiscriminator`, one-sided label smoothing (`0.9` for real targets), Two Time-Scale Update Rule (TTUR: `lr_g = 2e-4`, `lr_d = 1e-4`), and a 5-epoch linear warmup of `lambda_adv` from `0 -> 5.0`. Strictly **zero** pretrained networks in any loss (no VGG perceptual loss, no LPIPS).
 * **Prediction:** `D_loss` will stay healthy and non-zero throughout all 20 epochs (roughly `0.4–1.4`), with `P(real)` and `P(fake)` remaining well-separated without collapsing to `1.0`/`0.0`.
 * **VAE vs. VAE-GAN Trade-off:** Because adversarial loss penalizes blurriness rather than strict per-pixel L2 error, we predict the stabilized VAE-GAN will have **slightly higher VAL per-pixel MSE** than the M1 VAE (`0.021871`), while producing **visibly sharper edges/textures** in side-by-side VAL reconstructions (Fig. 5) and class-conditional samples (Fig. 4).
+# Milestone 2 — Step 1 predictions: Three Classifiers from Scratch (committed before Step 1 runs)
+
+**Author:** Amr Hisham Nagy (2300355 — Team T05, Milestone 2 Step 1)  
+**Branch:** `feat/m2-step1-classifiers`  
+**Shared Setup (locked across all 3 architectures):** `dataset_64x64.npz` (`11,517` TRAIN / `1,280` VAL / `500` TEST, 10 classes), TRAIN-only z-score normalization (`configs/norm_stats.json`, `normalize=True`), M1 augmentations (`RandomCrop(64, padding=4, reflect)` + `RandomHorizontalFlip(p=0.5)`), `batch_size=128`, `max_steps=3000`, `eval_every_steps=100`, `early_stop_patience=5` on `VAL Macro-F1`, `AdamW` + linear warmup (`150` steps) + cosine decay, **zero pretrained weights**, strictly `<= 4` trials per architecture (`12` runs max).  
+**M1 VAE Carry-Over Note (for Steps 3–5):** Step 1 does not train or modify any VAE checkpoints; Team T05's locked M1 `d=128` Convolutional VAE checkpoint (`vae_run5_beta4`, `beta=4.0`, SHA-256 `0bdbc2bddeed38c393acd05a369d880236d9c48e05c8775bed8fd0af4d22dce1`) remains untouched for Steps 3, 4, and 5.
+
+## 1. Expected Ranking Across the 3 From-Scratch Architectures (100% Labels, VAL Macro-F1)
+* **Predicted Ranking:** **`SmallResNet` (1st) > `SmallMobileNetV2` (2nd) > `SmallViT` (3rd)**
+* **Predicted VAL / TEST Macro-F1 Ranges:**
+  1. **`SmallResNet` (~2.80M params):** **`80–85%`** VAL Macro-F1 (`~80–86%` TEST), beating M1's plain 3-conv Supervised Baseline (`74.88%` VAL / `77.31%` TEST) and M1 Fine-Tuned AE (`75.77%` VAL / `76.68%` TEST) by **+5 to +9 points**, while remaining below ImageNet-pretrained ResNet-18 (`96.61%` TEST).
+  2. **`SmallMobileNetV2` (~0.97M params):** **`75–81%`** VAL Macro-F1 (`~75–82%` TEST) — trailing `SmallResNet` by **~2–5 points**, while using **~3× fewer parameters** and lower peak VRAM.
+  3. **`SmallViT` (~2.72M params, 8×8 patches = 64 tokens, 6 layers):** **`58–68%`** VAL Macro-F1 (`~58–68%` TEST) — clearly trailing both CNNs by **10–20 points** despite matching `SmallResNet`'s parameter budget.
+
+## 2. Architectural Reasoning
+* **Why `SmallResNet` wins on 11,517 `64×64` images:** Standard `3×3` convolutions bring strong spatial inductive biases (translation equivariance + local edge/texture hierarchies), and the `3×3` stride-1 stem preserves full `64×64` spatial detail (avoiding the `7×7` stride-2 + maxpool collapse that hurt native `64×64` ResNet-18 in M1). Skip connections across 4 residual stages (`32 -> 64 -> 128 -> 256`, ending at `8×8`) allow smooth gradient flow within 3,000 steps without overfitting.
+* **Why `SmallMobileNetV2` places 2nd with the best efficiency:** Depthwise-separable inverted residual (`MBConv`) blocks keep the convolutional inductive bias at ~1/3 the parameter count, giving strong accuracy per parameter, though slightly lower representational capacity than dense `3×3` residual blocks on fine-grained classes like `Leonberg` vs. `Newfoundland`.
+* **Why `SmallViT` lags from scratch at 11.5k images:** Vision Transformers lack built-in locality and translation equivariance; with only 11,517 training images, light M1 augmentation (crop + flip only, no Mixup/CutMix/RandAugment), and 3,000 optimizer steps, global self-attention over 64 `8×8` patches overfits faster and requires much more data/steps to match CNNs from scratch.
+
