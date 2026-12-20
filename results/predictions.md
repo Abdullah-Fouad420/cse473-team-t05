@@ -123,3 +123,35 @@ Fit a `StandardScaler` on frozen TRAIN latents z and train a fixed logistic-regr
 * **Why `SmallMobileNetV2` places 2nd with the best efficiency:** Depthwise-separable inverted residual (`MBConv`) blocks keep the convolutional inductive bias at ~1/3 the parameter count, giving strong accuracy per parameter, though slightly lower representational capacity than dense `3×3` residual blocks on fine-grained classes like `Leonberg` vs. `Newfoundland`.
 * **Why `SmallViT` lags from scratch at 11.5k images:** Vision Transformers lack built-in locality and translation equivariance; with only 11,517 training images, light M1 augmentation (crop + flip only, no Mixup/CutMix/RandAugment), and 3,000 optimizer steps, global self-attention over 64 `8×8` patches overfits faster and requires much more data/steps to match CNNs from scratch.
 
+---
+
+# Milestone 2 — Step 2 predictions: Five Optimisers Study + From-Scratch AdamW (committed before any Step 2 runs)
+
+**Author:** Abdullah Fouad (Team T05 — Milestone 2 Step 2)  
+**Branch:** `feat/m2-step2-optimisers`  
+**Locked Architecture (Amr's Step 1 Winner):** `SmallResNet` (`build_m2_classifier("small_resnet", num_classes=10, dropout=0.2)`, `2,797,610` params, random Kaiming init from scratch, zero pretrained weights; Step 1 benchmark: `90.14%` VAL Macro-F1 / `90.23%` VAL Acc / `89.97%` TEST Macro-F1 / `90.00%` TEST Acc with `AdamW`, `lr=3e-3`, `wd=2e-2`).  
+**Locked Training Contract (held identical across all 15 sweep runs + 2 extra seeds):** `dataset_64x64.npz` (`11,517` TRAIN / `1,280` VAL / `500` TEST, 100% labels; zero TEST access during training/selection), TRAIN-only z-score normalization (`configs/norm_stats.json`, `normalize=True`), `RandomCrop(64, padding=4, padding_mode="reflect")` + `RandomHorizontalFlip(p=0.5)`, `batch_size=128`, `max_steps=3000`, `eval_every_steps=100`, `early_stop_patience=5` on `VAL Macro-F1`, linear warmup (`150` steps) + cosine decay (`min_lr_ratio=1e-3`), `grad_clip_norm=1.0`, `seed=42` for the 15-run sweep and `seeds=[42, 123, 456]` for the single winning `(optimiser, lr)` setting.  
+**Sweep Grid (5 PyTorch library optimisers × 3 evenly log-spaced LRs, strict library defaults logged):**
+- `SGD + Nesterov` (`momentum=0.9, nesterov=True, dampening=0, weight_decay=0.0`): `lr ∈ {1e-2, 3e-2, 1e-1}`
+- `RMSprop` (`alpha=0.99, eps=1e-8, momentum=0.0, weight_decay=0.0, centered=False`): `lr ∈ {3e-4, 1e-3, 3e-3}`
+- `Adam` (`betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0, amsgrad=False`): `lr ∈ {1e-3, 3e-3, 1e-2}`
+- `NAdam` (`betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0, momentum_decay=0.004`): `lr ∈ {1e-3, 3e-3, 1e-2}`
+- `AdamW` (`betas=(0.9, 0.999), eps=1e-8, weight_decay=0.01, amsgrad=False`): `lr ∈ {1e-3, 3e-3, 1e-2}`
+
+## 1. Predicted Best Optimiser by VAL Macro-F1
+* **Predicted Winner:** **`AdamW`** (at `lr = 3e-3`, with PyTorch's default decoupled `weight_decay = 0.01`), achieving **`~89.5–90.8%` VAL Macro-F1** (3-seed mean `~89.8% ± 0.4–0.8%`, and single-run `TEST Macro-F1` tracking within `±1.5` points of VAL).
+* **Predicted Overall Ranking (best setting of each optimiser by VAL Macro-F1):**
+  `AdamW (1st, ~89.5–90.8%) > NAdam (2nd, ~88.5–89.8%) ≈ Adam (3rd, ~88.0–89.5%) > SGD+Nesterov (4th, ~87.0–89.0%) > RMSprop (5th, ~85.5–88.0%)`
+* **Why:** Unlike `Adam`, `NAdam`, `RMSprop`, and `SGD` (whose PyTorch library defaults all have `weight_decay=0.0`), `AdamW` applies **decoupled weight decay (`0.01`)** directly to weights rather than mixing it into adaptive gradient moments. On a 2.8M-parameter `SmallResNet` trained on only 11,517 images for 33 epochs (~3,000 steps), decoupled weight decay regularizes the convolutional weights cleanly without distorting BatchNorm/adaptive step scaling, directly matching Amr's Step 1 observation where higher weight decay improved `SmallResNet` VAL F1 from `88.69%` (`wd=1e-4`) to `89.56%` (`wd=1e-2`) and `90.14%` (`wd=2e-2`). `NAdam` adds Nesterov look-ahead to Adam's first moment, giving a slight edge or tie over plain `Adam`. `SGD + Nesterov` (with `wd=0.0`) generalizes well once converged, but under a strict 3,000-step budget with `grad_clip_norm=1.0`, it may trail `AdamW` slightly. `RMSprop` (default `momentum=0.0`, no bias correction) lacks first-moment smoothing and tends to produce noisier late-stage validation accuracy.
+
+## 2. Predicted Fastest to 90% of Own Best VAL Accuracy
+* **Predicted Fastest:** **`NAdam`** or **`AdamW` / `Adam`** (specifically `NAdam` at `lr = 3e-3` or `AdamW` at `lr = 3e-3`), reaching 90% of their own best VAL accuracy in roughly **`900–1,300` steps** (vs. **`1,200–1,600` steps** for `RMSprop` and **`1,400–2,000` steps** for `SGD + Nesterov`).
+* **Why:** Adaptive per-parameter step scaling ($\propto \hat{m}_t / (\sqrt{\hat{v}_t} + \epsilon)$) immediately equalizes update magnitudes across early `3×3` conv layers and the randomly initialized `fc` head (`std=0.01`), accelerating early feature formation. `NAdam`'s Nesterov look-ahead dampens oscillations along high-curvature directions slightly earlier than standard `Adam`. By contrast, `SGD + Nesterov` uses a single global scalar LR and has its large initial gradient norms capped by `grad_clip_norm=1.0`, resulting in slower early climb before catching up in the second half of the cosine schedule.
+
+## 3. Predicted Learning-Rate Sensitivity Across the 3 Log-Spaced LRs
+* **Most LR-Sensitive:** **`RMSprop`** and **`SGD + Nesterov`** (steepest drop-off away from their best LR, with a spread of `~4–12+` VAL accuracy points across their 3 LRs).
+  * *Why:* `RMSprop` has no momentum averaging and no early-step bias correction, so `3e-3` can overshoot while `3e-4` under-converges within 3,000 steps. `SGD + Nesterov` lacks per-parameter variance normalization, so `1e-2` will noticeably under-train in 3,000 steps while `1e-1` operates near the stability boundary.
+* **Least LR-Sensitive (Widest Productive Basin):** **`AdamW`** and **`Adam` / `NAdam`** between `1e-3` and `3e-3` (small spread of `~0.5–1.5` points between `1e-3` and `3e-3`), followed by a clear drop-off (or oscillation/degradation of `~3–10` points) at `1e-2`.
+  * *Why:* Adaptive second-moment normalization (`1 / sqrt(v_hat)`) makes effective update step sizes scale-invariant to gradient magnitudes across `1e-3` and `3e-3`, aided by BatchNorm and 150-step warmup, until `1e-2` exceeds the curvature stability limit of the `64×64` ResNet.
+
+
