@@ -1,0 +1,64 @@
+{
+  "milestone": 2,
+  "step": "step2_optimisers",
+  "member": "Abdullah Fouad",
+  "locked_arch": "small_resnet",
+  "locked_model_kwargs": {
+    "arch": "small_resnet",
+    "num_classes": 10,
+    "dropout": 0.2
+  },
+  "winning_setting": {
+    "optimizer": "nadam",
+    "optimizer_display": "NAdam",
+    "lr": 0.003,
+    "lr_tag": "3e-3",
+    "optimizer_kwargs": {
+      "class": "torch.optim.NAdam",
+      "lr": 0.003,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "momentum_decay": 0.004,
+      "decoupled_weight_decay": false
+    }
+  },
+  "three_seed_stats": {
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "run_ids": [
+      "m2_s2_nadam_lr3e-3_s42",
+      "m2_s2_nadam_lr3e-3_s123",
+      "m2_s2_nadam_lr3e-3_s456"
+    ],
+    "val_macro_f1_mean": 0.8811,
+    "val_macro_f1_std": 0.0216,
+    "val_acc_mean": 0.882,
+    "val_acc_std": 0.021,
+    "steps_to_90pct_mean": 1000.0,
+    "steps_to_90pct_std": 100.0,
+    "training_time_sec_mean": 469.52,
+    "training_time_sec_std": 156.23
+  },
+  "best_seed_winner": {
+    "run_id": "m2_s2_nadam_lr3e-3_s42",
+    "seed": 42,
+    "gpu": "Quadro RTX 3000",
+    "best_val_macro_f1": 0.9059,
+    "best_val_acc": 0.9062,
+    "steps_to_90pct_best_val_acc": 1100,
+    "test_macro_f1": 0.8956,
+    "test_acc": 0.896,
+    "test_loss": 0.373386,
+    "inference_ms_per_img": 0.5598,
+    "best_checkpoint": "checkpoints/m2_s2/m2_s2_nadam_lr3e-3_s42/best_ckpt.pt",
+    "checkpoint_sha256": "52cb02d73d55b97e62a01e28e59ad122f86181e376b86720042ed480ed27b877"
+  },
+  "updated_at_utc": "2026-12-20T21:44:56.886970+00:00"
+}
