@@ -1,0 +1,13 @@
+run_id,arch,lr,weight_decay,dropout,total_params,best_step,steps_executed,val_macro_f1_pct,val_acc_pct,test_macro_f1_pct,test_acc_pct,train_time_sec,peak_vram_mb,device,selected
+m2_s1_mobilenet_lr1e-3_wd1e-2_d0.2,small_mobilenetv2,0.001,0.01,0.2,900298,2600,3000,86.95,87.11,,,422.87,2833.95,Tesla T4,
+m2_s1_mobilenet_lr1e-3_wd1e-4_d0.1,small_mobilenetv2,0.001,0.0001,0.1,900298,1500,2000,84.69,84.84,,,282.12,2833.95,Tesla T4,
+m2_s1_mobilenet_lr3e-3_wd1e-2_d0.2,small_mobilenetv2,0.003,0.01,0.2,900298,2900,3000,89.32,89.45,88.73,88.8,424.73,2833.95,Tesla T4,family_best
+m2_s1_mobilenet_lr3e-3_wd1e-4_d0.1,small_mobilenetv2,0.003,0.0001,0.1,900298,2900,3000,87.76,87.89,,,422.83,2833.95,Tesla T4,
+m2_s1_resnet_lr1e-3_wd1e-2_d0.1,small_resnet,0.001,0.01,0.1,2797610,2800,3000,89.26,89.38,,,972.18,1312.71,Quadro T1000,
+m2_s1_resnet_lr1e-3_wd1e-4_d0.0,small_resnet,0.001,0.0001,0.0,2797610,2600,3000,88.69,88.83,,,1004.56,1312.71,Quadro T1000,
+m2_s1_resnet_lr3e-3_wd1e-2_d0.1,small_resnet,0.003,0.01,0.1,2797610,2900,3000,89.56,89.69,,,979.88,1312.71,Quadro T1000,
+m2_s1_resnet_lr3e-3_wd2e-2_d0.2,small_resnet,0.003,0.02,0.2,2797610,2900,3000,90.14,90.23,89.97,90.0,670.96,1873.77,Tesla T4,winner
+m2_s1_vit_lr1e-3_wd5e-2_d0.1,small_vit,0.001,0.05,0.1,2721226,2900,3000,75.63,75.94,,,283.22,911.95,Tesla T4,
+m2_s1_vit_lr1e-3_wd5e-2_d0.2,small_vit,0.001,0.05,0.2,2721226,2700,3000,74.06,74.22,,,283.17,911.95,Tesla T4,
+m2_s1_vit_lr3e-4_wd1e-2_d0.1,small_vit,0.0003,0.01,0.1,2721226,2200,2700,76.07,76.33,,,260.13,911.95,Tesla T4,
+m2_s1_vit_lr5e-4_wd5e-2_d0.1,small_vit,0.0005,0.05,0.1,2721226,2900,3000,77.09,77.27,78.3,78.8,282.57,911.95,Tesla T4,family_best
