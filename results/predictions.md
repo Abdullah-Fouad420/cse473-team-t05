@@ -168,3 +168,29 @@ Fit a `StandardScaler` on frozen TRAIN latents z and train a fixed logistic-regr
 3. **Covariance:** Ledoit-Wolf per class beats diagonal on agreement (diagonal discards the strong inter-dimension correlations seen in M1, ||Corr-I||_F = 24.5).
 4. **Classifier agreement:** well above chance (10%) but modest (~35–60%): beta=4 reconstructions keep global palette/layout and lose texture, so palette-defined classes (geyser, snowplow) agree most; milk can / toilet seat / Leonberg-Newfoundland least, echoing M1 confusions.
 5. **Copy check:** no near-exact copies (median nearest-TRAIN RMS pixel distance well above 0.05); samples are smooth blends, not memorised images.
+
+---
+
+# Milestone 2 — Step 5 predictions: Usefulness of Generated Images at 10% Labels (committed before Step 5 runs)
+
+**Author:** Ali Mahmoud El-Desouky (Habib, 2300989 — Team T05, Milestone 2 Step 5)  
+**Branch:** `feat/m2-step5-usefulness`  
+**Locked Experimental Setup:**
+- **Classifier:** Step 1 winner **`SmallResNet`** (`2,797,610` trainable params, `dropout=0.2`, `3×3` stride-1 stem + 4 residual stages) trained from random initialization with **Abdullah's winning Step 2 optimiser setting** (plugged in verbatim once Step 2 completes).
+- **Training Parity:** Identical `max_steps=3000`, `batch_size=128`, `eval_every_steps=100`, `early_stop_patience=5` on `VAL Macro-F1`, TRAIN-only z-score normalization (`configs/norm_stats.json`), and shared M1 augmentations (`RandomCrop(64, padding=4, reflect)` + `RandomHorizontalFlip(p=0.5)`).
+- **Generators (Table 2.3):** Carried-over M1 `ConvVAE` (`vae_run5_beta4`, `d=128`, `β=4.0`) vs. Step 4 `VAE-GAN` (`vaegan_stable_sn_ttur`, discriminator discarded). **Lower-FID generator from Table 2.3** (pending Step 3 `eval_gen.py`) will be selected and stated explicitly before launching Ratio 1.
+- **Zero Label Leakage (Slide 37):** While the generator was trained **unlabeled** on 100% TRAIN (`11,517` images, allowed), the 10 per-class latent Gaussians used to generate synthetic images for **Ratio 1** are fitted **strictly on the labelled 10% encoder posterior means `μ`** (`train_10pct_indices`, `1,151` images; `~115`/class, `98` for `milk can`) using **Ledoit-Wolf shrinkage covariance** (with diagonal covariance also supported). The remaining 90% labels are never accessed.
+- **Conditions & Seeds:** **Ratio 0** (`1,151` real 10% images only) vs. **Ratio 1** (`1,151` real + `1,151` generated, exact 1:1 per class = `2,302` images) × 3 seeds (`42, 123, 456`) = **6 runs**.
+- **Decision Rule (Slide 38):** Report `mean ± sample SD` (`ddof=1`) across the 3 seeds on VAL and TEST; a difference is judged real **only** if `|mean_1 - mean_0| > max(SD_0, SD_1)`.
+
+## 1. Prediction: `TIE (within seed noise)` or Slight `HARM`
+* **Expected Outcome:** **`TIE (within seed noise)`** with a slight downward tilt (**`−0.5` to `−3.0` Macro-F1 points** for Ratio 1 vs. Ratio 0), i.e. **`HARM`** if synthetic blur pushes the gap past `max(SD_0, SD_1)`.
+* **Predicted Metric Ranges (10% Labels, 3 Seeds):**
+  - **Ratio 0 (10% real only, `SmallResNet`):** `~62–72%` VAL / TEST Macro-F1 (stronger than M1's plain 3-conv CNN `52.53%` at 10% labels thanks to residual skip connections + z-score normalization, though well below 100%-label `90.14%`).
+  - **Ratio 1 (10% real + 1:1 synthetic):** `~60–71%` VAL / TEST Macro-F1.
+
+## 2. Technical Reasoning
+1. **Per-pixel blur vs. discriminative detail (`64×64`, `d=128`):** Both `vae_run5_beta4` (`VAL PSNR = 16.60 dB`, `VAL MSE = 0.021871`) and `vaegan_stable_sn_ttur` (`VAL PSNR = 16.63 dB`, `VAL MSE = 0.021748`) smooth high-frequency texture. For fine-grained pairs that dominate Team T05's error budget (`Leonberg` vs. `Newfoundland`, `fire engine` vs. `snowplow`), slightly blurry samples can blur class-defining edges rather than add genuine visual diversity.
+2. **Small-sample latent estimation (`n_c < d`):** Under strict zero label leakage, each class Gaussian must be fitted from only `n_c ≈ 98–115` codes in `d = 128` dimensions. Ledoit-Wolf shrinkage guarantees positive-definite covariance matrices, but sampling in `128-D` from `~115` points still produces noisy/interpolated modes that can mix near class boundaries or slightly shift the empirical distribution.
+3. **Regularization vs. domain shift at fixed `max_steps=3000`:** Doubling the effective dataset size with synthetic images acts as mild manifold-smoothing regularization and slows memorization of the 1,151 real images (which helps prevent early overfitting). However, because 50% of every minibatch comes from the decoder's distribution rather than real photographs — and the classifier already receives `RandomCrop + RandomHorizontalFlip` on real images — this regularization benefit is likely to be offset by the real-to-synthetic domain gap, resulting in either a statistical tie or a modest drop.
+4. **Why VAE-GAN vs. VAE choice matters:** If Step 3's 5,000-image FID selects the sharper VAE-GAN over the M1 VAE, we expect Ratio 1's penalty (if any) to be smaller than it would be with smoother pure-VAE samples.
