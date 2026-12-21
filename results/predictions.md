@@ -155,3 +155,16 @@ Fit a `StandardScaler` on frozen TRAIN latents z and train a fixed logistic-regr
   * *Why:* Adaptive second-moment normalization (`1 / sqrt(v_hat)`) makes effective update step sizes scale-invariant to gradient magnitudes across `1e-3` and `3e-3`, aided by BatchNorm and 150-step warmup, until `1e-2` exceeds the curvature stability limit of the `64×64` ResNet.
 
 
+
+
+# Milestone 2 — Step 3 prediction: New Images from the VAE Decoder (commit BEFORE running run_step3.py)
+
+**Author:** Youssef Michel Ibrahim (2300669) · **Branch:** `feat/m2-step3-generation`
+**Carried-over VAE:** `vae_run5_beta4` (beta=4.0, d=128, SHA-256 `0bdbc2bd…d22dce1`), frozen, no new training.
+**Why beta=4.0:** M1 winner on VAL probe F1 (51.69%); aggregate posterior closest to N(0,I) (latent norm 4.6±1.2 vs sqrt(128)=11.3); best M1 prior-sampling result (nearest-VAL distance 10.9 vs 42.2 for the AE). Same checkpoint as Step 4's baseline, so Steps 3/4/5 stay consistent.
+
+1. **N(0,I) vs fitted Gaussian (Fig. 3):** fitted-Gaussian samples will look more varied and natural (lower FID) than N(0,I) samples, because beta=4 leaves 12 collapsed dims and the aggregate posterior is not exactly N(0,I). Expect both to be blurry (PSNR 16.6 dB model).
+2. **FID:** class-conditional Ledoit-Wolf FID will be close to unconditional full-covariance FID (within ~10%); both clearly better than the N(0,I) baseline. Absolute values will be high (blurry 64x64, Inception on upsampled images).
+3. **Covariance:** Ledoit-Wolf per class beats diagonal on agreement (diagonal discards the strong inter-dimension correlations seen in M1, ||Corr-I||_F = 24.5).
+4. **Classifier agreement:** well above chance (10%) but modest (~35–60%): beta=4 reconstructions keep global palette/layout and lose texture, so palette-defined classes (geyser, snowplow) agree most; milk can / toilet seat / Leonberg-Newfoundland least, echoing M1 confusions.
+5. **Copy check:** no near-exact copies (median nearest-TRAIN RMS pixel distance well above 0.05); samples are smooth blends, not memorised images.

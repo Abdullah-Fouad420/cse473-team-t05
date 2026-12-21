@@ -1,0 +1,32 @@
+{
+  "model": "M1 ConvVAE (vae_run5_beta4, beta=4.0, d=128)",
+  "fid_5000_classcond": 325.23,
+  "fid_5000_unconditional": 329.5,
+  "fid_5000_N01_baseline": 319.39,
+  "classifier_agreement_pct": 14.1,
+  "agreement_per_class": {
+    "box turtle": 0.0,
+    "peacock": 0.0,
+    "Leonberg": 0.0,
+    "Newfoundland": 0.0,
+    "howler monkey": 0.0,
+    "fire engine": 0.0,
+    "milk can": 11.4,
+    "snowplow": 0.0,
+    "toilet seat": 47.4,
+    "geyser": 82.2
+  },
+  "val_mse_0_1": 0.021764,
+  "val_mae_0_1": 0.110584,
+  "val_psnr_db": 16.62,
+  "copy_check_rms_dist_median": 0.1256,
+  "copy_check_rms_dist_min": 0.0808,
+  "dead_latent_dims_in_train_mu": 10,
+  "cov_unconditional": "full (+1e-6 jitter)",
+  "cov_per_class": "Ledoit-Wolf",
+  "fid_library": "torchmetrics FrechetInceptionDistance(2048)",
+  "fid_bias_note": "FID is a biased estimator: with few samples the covariance of 2048-D Inception features is poorly estimated (rank <= N-1) so FID is inflated and its value depends on N. Numbers are only comparable at equal N (here 5,000 generated vs. 11,517 TRAIN reals) and with the same Inception weights; Inception is ImageNet-trained but images are 64x64 upsampled to 299x299, so absolute values are not comparable to published FIDs.",
+  "seed": 42,
+  "vae_sha256": "c158b4c20b96ba2e325829b5b2cedb37914709812b4d359dd7d56678e9b7c09e",
+  "wall_time_sec": 259.9
+}

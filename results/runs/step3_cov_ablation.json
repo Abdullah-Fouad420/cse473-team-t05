@@ -1,0 +1,141 @@
+{
+  "seeds": [
+    42,
+    123
+  ],
+  "overall_fid_5000": {
+    "diag": [
+      331.3,
+      331.83
+    ],
+    "ledoit_wolf": [
+      325.23,
+      326.36
+    ],
+    "full": [
+      325.0,
+      325.84
+    ]
+  },
+  "overall_mean": {
+    "diag": 331.56,
+    "ledoit_wolf": 325.8,
+    "full": 325.42
+  },
+  "overall_seed_range": {
+    "diag": 0.53,
+    "ledoit_wolf": 1.13,
+    "full": 0.84
+  },
+  "per_class_fid_BIASED_relative_only": {
+    "diag": {
+      "box turtle": 349.4,
+      "peacock": 391.5,
+      "Leonberg": 379.0,
+      "Newfoundland": 367.2,
+      "howler monkey": 337.3,
+      "fire engine": 367.3,
+      "milk can": 375.8,
+      "snowplow": 355.3,
+      "toilet seat": 409.3,
+      "geyser": 342.3
+    },
+    "ledoit_wolf": {
+      "box turtle": 343.8,
+      "peacock": 390.1,
+      "Leonberg": 377.2,
+      "Newfoundland": 364.5,
+      "howler monkey": 339.9,
+      "fire engine": 362.3,
+      "milk can": 368.9,
+      "snowplow": 352.8,
+      "toilet seat": 387.8,
+      "geyser": 339.4
+    },
+    "full": {
+      "box turtle": 343.7,
+      "peacock": 388.8,
+      "Leonberg": 376.8,
+      "Newfoundland": 366.4,
+      "howler monkey": 341.9,
+      "fire engine": 361.1,
+      "milk can": 366.1,
+      "snowplow": 352.9,
+      "toilet seat": 385.6,
+      "geyser": 340.1
+    }
+  },
+  "cov_evidence_per_class": {
+    "box turtle": {
+      "n": 1170,
+      "n_over_d": 9.14,
+      "lw_shrinkage": 0.034,
+      "cond_full": 18136.649684438198,
+      "cond_lw": 284.8406149633087
+    },
+    "peacock": {
+      "n": 1170,
+      "n_over_d": 9.14,
+      "lw_shrinkage": 0.037,
+      "cond_full": 16977.19779692888,
+      "cond_lw": 250.18011577706935
+    },
+    "Leonberg": {
+      "n": 1170,
+      "n_over_d": 9.14,
+      "lw_shrinkage": 0.038,
+      "cond_full": 13971.494240794811,
+      "cond_lw": 211.7292183664814
+    },
+    "Newfoundland": {
+      "n": 1170,
+      "n_over_d": 9.14,
+      "lw_shrinkage": 0.0303,
+      "cond_full": 22047.387486945485,
+      "cond_lw": 334.3091706301834
+    },
+    "howler monkey": {
+      "n": 1170,
+      "n_over_d": 9.14,
+      "lw_shrinkage": 0.0364,
+      "cond_full": 14385.767610386896,
+      "cond_lw": 241.77853504353743
+    },
+    "fire engine": {
+      "n": 1170,
+      "n_over_d": 9.14,
+      "lw_shrinkage": 0.0277,
+      "cond_full": 21271.450008568077,
+      "cond_lw": 420.8244390603464
+    },
+    "milk can": {
+      "n": 987,
+      "n_over_d": 7.71,
+      "lw_shrinkage": 0.03,
+      "cond_full": 35852.28705110822,
+      "cond_lw": 540.7152863101271
+    },
+    "snowplow": {
+      "n": 1170,
+      "n_over_d": 9.14,
+      "lw_shrinkage": 0.0274,
+      "cond_full": 24574.5882243353,
+      "cond_lw": 434.9639382206769
+    },
+    "toilet seat": {
+      "n": 1170,
+      "n_over_d": 9.14,
+      "lw_shrinkage": 0.0255,
+      "cond_full": 39584.84214982189,
+      "cond_lw": 669.3286657288652
+    },
+    "geyser": {
+      "n": 1170,
+      "n_over_d": 9.14,
+      "lw_shrinkage": 0.0271,
+      "cond_full": 34469.29267640902,
+      "cond_lw": 470.7279102632371
+    }
+  },
+  "wall_time_sec": 854.5
+}
