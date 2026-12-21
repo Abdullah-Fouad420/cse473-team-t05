@@ -1,6 +1,6 @@
 member,commits,active_days,code_added,code_removed,other_added,other_removed,main_files
-Abdullah Fouad,13,4,1484,55,14517,1,"src/eval_checkpoint.py, src/utils/git_report.py, src/utils/tracking.py"
-Abdulrhman Khalifa,3,1,1947,0,792,0,"docs/step3_latent_space_analysis.md, results/figures/fig4_latent_analysis.png, results/figures/fig4a_latent_map.png"
-Ali Habib,5,1,2513,58,3543,0,"src/analysis/confusion_matrix.py, src/train_resnet_ref.py, src/train_supervised_baseline.py"
-Amr Sakr,4,1,901,2,5137,0,"results/checkpoints.csv, results/figures/fig4_step4a_val_curves.png, results/figures/fig5_step4a_comparison.png"
-Youssef Michael,2,1,733,13,1280,0,"results/figures/fig_ae_architecture.png, README_step2.md, configs/ae_runs.yaml"
+Abdullah Fouad,20,6,3813,65,20534,36,"src/eval_checkpoint.py, README.md, results/checkpoints.csv"
+Abdulrhman Khalifa,9,3,5685,0,5385,0,"results/checkpoints.csv, results/figures/fig4_class_samples_vae_vs_vaegan.png, results/figures/fig5_val_rebuilds_vae_vs_vaegan.png"
+Ali Habib,6,2,4810,58,5365,84,"results/checkpoints.csv, results/predictions.md, src/analysis/confusion_matrix.py"
+Amr Sakr,9,3,2579,3,9028,23,"results/checkpoints.csv, notebooks/m2_step1_classifiers_colab.ipynb, src/analyze_m2_step1.py"
+Youssef Michael,3,2,1445,13,1504,0,"results/checkpoints.csv, results/predictions.md, results/figures/fig3_unconditional_samples.png"
