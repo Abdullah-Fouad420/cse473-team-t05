@@ -79,11 +79,11 @@ def main():
     # --- unconditional (Fig. 3) ---
     g_all = fit_gaussian(mu, "full", indices=train_idx, allowed_indices=train_idx)
     z_fit = g_all.sample(64, seed=a.seed); z_std = sample_standard_normal(64, dim, seed=a.seed)
-    fig, ax = plt.subplots(1, 2, figsize=(11, 5.6))
-    ax[0].imshow(grid(dec(z_std))); ax[0].set_title("64 decoded N(0, I) samples")
-    ax[1].imshow(grid(dec(z_fit))); ax[1].set_title("64 decoded fitted-Gaussian samples (TRAIN mu, full cov)")
+    fig, ax = plt.subplots(1, 2, figsize=(11, 5.8))
+    ax[0].imshow(grid(dec(z_std))); ax[0].set_title("64 decoded N(0, I) samples", pad=10)
+    ax[1].imshow(grid(dec(z_fit))); ax[1].set_title("64 decoded fitted-Gaussian samples (TRAIN mu, full cov)", pad=10)
     for x in ax: x.axis("off")
-    fig.tight_layout(); fig.savefig(out / "figures/fig3_unconditional_samples.png", dpi=150); plt.close(fig)
+    fig.tight_layout(rect=[0, 0, 1, 0.94]); fig.savefig(out / "figures/fig3_unconditional_samples.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 
     # --- class-conditional: Ledoit-Wolf per class (TRAIN only) ---
     gs = fit_class_gaussians(mu, y_tr, "ledoit_wolf", indices=train_idx, allowed_indices=train_idx)
@@ -109,7 +109,7 @@ def main():
             pre = lambda x: (x - m) / s
         agree = classifier_agreement(make_torch_predict_fn(clf, a.device, pre), x_cc, y_cc)
 
-    # --- copy check (Fig. 6): 2 samples/class vs nearest TRAIN image ---
+    # --- copy check (Fig. 6): 1 sample/class vs nearest TRAIN image (10 pairs) ---
     sel = np.concatenate([np.where(y_cc == c)[0][:1] for c in range(10)])
     idx, dist = nearest_train(x_cc[sel], x_tr)
     plot_copy_check(x_cc[sel], x_tr, idx, dist, out / "figures/fig6_copy_check_vae.png",

@@ -1,5 +1,6 @@
 import argparse
 import csv
+import math
 import time
 from pathlib import Path
 from typing import Callable, Dict, Optional, Tuple
@@ -16,6 +17,7 @@ from src.data.dataset import get_dataloaders
 from src.models.autoencoder import ConvAutoencoder, ConvEncoder
 from src.models.classifiers import EncoderClassifier, LinearProbe, MLPProbe
 from src.models.m2_classifiers import build_m2_classifier
+from src.models.vae import ConvVAE
 from src.utils.tracking import compute_sha256
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
@@ -83,17 +85,42 @@ def build_model_from_checkpoint(
     latent_dim_override: Optional[int] = None,
 ) -> Tuple[torch.nn.Module, str]:
     """Instantiate the model architecture from checkpoint metadata or CLI overrides."""
-    model_type = model_type_override or ckpt.get("model_type") or "autoencoder"
+    state = ckpt.get("model_state_dict") or ckpt.get("model") or ckpt.get("state_dict")
+    if state is None:
+        raise KeyError("Checkpoint missing 'model_state_dict', 'model', and 'state_dict' keys.")
+
+    model_type = model_type_override or ckpt.get("model_type")
+    if model_type is None:
+        if isinstance(state, dict) and any("fc_mu" in k or "fc_logvar" in k for k in state.keys()):
+            run_id_l = str(ckpt.get("run_id", "")).lower()
+            model_type = "vaegan" if ("vaegan" in run_id_l or "init_ckpt" in ckpt) else "vae"
+        else:
+            model_type = "autoencoder"
+
     kwargs = dict(ckpt.get("model_kwargs", {}))
 
     if latent_dim_override is not None:
         kwargs["latent_dim"] = latent_dim_override
-    elif "latent_dim" not in kwargs and isinstance(ckpt.get("config"), dict):
-        if "latent_dim" in ckpt["config"]:
+    elif "latent_dim" not in kwargs:
+        if "latent_dim" in ckpt:
+            kwargs["latent_dim"] = ckpt["latent_dim"]
+        elif isinstance(ckpt.get("config"), dict) and "latent_dim" in ckpt["config"]:
             kwargs["latent_dim"] = ckpt["config"]["latent_dim"]
 
     if model_type == "autoencoder":
         model = ConvAutoencoder(**kwargs)
+    elif model_type in ("vae", "vaegan", "vaegan_generator"):
+        latent_dim = kwargs.get("latent_dim")
+        if latent_dim is None and "encoder.fc_mu.weight" in state:
+            latent_dim = int(state["encoder.fc_mu.weight"].shape[0])
+        latent_dim = int(latent_dim if latent_dim is not None else 128)
+        channels = (
+            kwargs.get("channels")
+            or ckpt.get("channels")
+            or (ckpt.get("config", {}).get("channels") if isinstance(ckpt.get("config"), dict) else None)
+            or (32, 64, 128)
+        )
+        model = ConvVAE(latent_dim=latent_dim, channels=tuple(channels))
     elif model_type == "encoder_classifier":
         latent_dim = kwargs.get("latent_dim", 64)
         head_type = kwargs.get("head_type", "linear")
@@ -108,17 +135,14 @@ def build_model_from_checkpoint(
     elif model_type == "resnet18":
         model = models.resnet18(weights=None)
         model.fc = torch.nn.Linear(model.fc.in_features, kwargs.get("num_classes", 10))
-    elif model_type == "m2_classifier":
+    elif model_type in ("m2_classifier", "m2_step5_classifier"):
         arch = kwargs.pop("arch", None) or ckpt.get("extra", {}).get("arch")
         if arch is None:
-            raise KeyError("m2_classifier checkpoint missing 'arch' in model_kwargs/extra.")
+            raise KeyError(f"{model_type} checkpoint missing 'arch' in model_kwargs/extra.")
         model = build_m2_classifier(arch, **kwargs)
     else:
         raise ValueError(f"Unsupported model_type in checkpoint: {model_type}")
 
-    state = ckpt.get("model_state_dict") or ckpt.get("model")
-    if state is None:
-        raise KeyError("Checkpoint missing both 'model_state_dict' and 'model' keys.")
     model.load_state_dict(state)
     return model, model_type
 
@@ -138,9 +162,12 @@ def evaluate_autoencoder(model: torch.nn.Module, loader, device: torch.device) -
         total_mse += batch_mse * imgs.size(0)
         total_samples += imgs.size(0)
     elapsed = time.perf_counter() - t0
+    mse = total_mse / total_samples
+    psnr_db = 10.0 * math.log10(1.0 / max(mse, 1e-12))
 
     return {
-        "recon_mse": round(total_mse / total_samples, 6),
+        "recon_mse": round(mse, 6),
+        "psnr_db": round(psnr_db, 4),
         "num_samples": total_samples,
         "inference_ms_per_img": round((elapsed / total_samples) * 1000.0, 4),
     }
@@ -191,7 +218,16 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument(
         "--model-type",
-        choices=["autoencoder", "encoder_classifier", "resnet18", "m2_classifier"],
+        choices=[
+            "autoencoder",
+            "vae",
+            "vaegan",
+            "vaegan_generator",
+            "encoder_classifier",
+            "resnet18",
+            "m2_classifier",
+            "m2_step5_classifier",
+        ],
         default=None,
     )
     parser.add_argument("--latent-dim", type=int, default=None)
@@ -214,7 +250,7 @@ def main() -> None:
         latent_dim_override=args.latent_dim,
     )
     model = model.to(device)
-    is_ae = model_type == "autoencoder"
+    is_recon = model_type in ("autoencoder", "vae", "vaegan", "vaegan_generator")
     preprocess_fn = None
     if model_type == "resnet18":
         normalize = False
@@ -231,7 +267,13 @@ def main() -> None:
                 x = F.interpolate(x, size=(input_size, input_size), mode="bilinear", align_corners=False)
             return (x - mean_t) / std_t
     else:
-        default_normalize = model_type not in ("autoencoder", "encoder_classifier")
+        default_normalize = model_type not in (
+            "autoencoder",
+            "vae",
+            "vaegan",
+            "vaegan_generator",
+            "encoder_classifier",
+        )
         normalize = ckpt.get("extra", {}).get("normalize", default_normalize)
 
     loaders = get_dataloaders(
@@ -246,7 +288,7 @@ def main() -> None:
 
     metrics = (
         evaluate_autoencoder(model, loader, device)
-        if is_ae
+        if is_recon
         else evaluate_classifier(model, loader, device, preprocess_fn=preprocess_fn)
     )
     print(f"=== Evaluation ({args.split.upper()}) — {args.checkpoint.name} ===")

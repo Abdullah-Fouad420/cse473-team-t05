@@ -192,6 +192,10 @@ def classify_run_status(history: List[Dict[str, float]], initial_val_mse: float)
         return "failed", "early_discriminator_dominance"
     if final["val_mse"] > 2.0 * initial_val_mse:
         return "failed", "reconstruction_collapse"
+    if final["val_mse"] > 1.15 * initial_val_mse:
+        if any(h["g_loss"] > 700.0 for h in history):
+            return "failed", "high_lambda_adversarial_instability_and_recon_degradation"
+        return "failed", "discriminator_dominance_and_recon_degradation"
     return "stable", "healthy_adversarial_balance"
 
 

@@ -1,7 +1,8 @@
 {
   "classifier": "m2_s2_nadam_lr3e-3_s42 (Step 2 Best Classifier)",
+  "vae_sha256": "0bdbc2bddeed38c393acd05a369d880236d9c48e05c8775bed8fd0af4d22dce1",
   "real_val_acc": 0.90625,
-  "vae_recon_val_acc": 0.14453125,
+  "vae_recon_val_acc": 0.14765625,
   "pred_hist_recon": [
     0,
     0,
@@ -9,21 +10,21 @@
     0,
     0,
     0,
-    73,
+    72,
     0,
-    728,
-    479
+    746,
+    462
   ],
   "pred_hist_generated": [
-    0,
-    3,
-    0,
-    0,
+    1,
+    4,
     0,
     0,
-    259,
     0,
-    2851,
-    1887
+    0,
+    195,
+    0,
+    3012,
+    1788
   ]
 }
