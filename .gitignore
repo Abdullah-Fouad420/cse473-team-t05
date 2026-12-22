@@ -16,6 +16,18 @@ __pycache__/
 *.jpeg
 *.png
 !results/figures/*.png
+!report/assets/*.png
+
+# LaTeX temporary build files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
 
 # Model weights & checkpoints (store on Drive, log SHA-256 in results/checkpoints.csv)
 checkpoints/
