@@ -30,8 +30,8 @@ def test_vae_shapes_output_range_and_param_counts(latent_dim: int) -> None:
     assert out["mu"].shape == (4, latent_dim)
     assert out["logvar"].shape == (4, latent_dim)
     assert out["z"].shape == (4, latent_dim)
-    assert float(out["recon"].min()) >= 0.0
-    assert float(out["recon"].max()) <= 1.0
+    assert float(out["recon"].detach().min()) >= 0.0
+    assert float(out["recon"].detach().max()) <= 1.0
 
 
 def test_vae_feature_encoder_exact_classifier_parity() -> None:

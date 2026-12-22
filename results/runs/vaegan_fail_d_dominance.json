@@ -4,8 +4,8 @@
   "author": "Abdulrhman M. Abdulkhalek (Khalifa)",
   "timestamp_utc": "2026-12-18T21:27:29+00:00",
   "git_commit": "8806ab2d43433d52af0705500503b1a91b175f94",
-  "status": "stable",
-  "status_reason": "healthy_adversarial_balance",
+  "status": "failed",
+  "status_reason": "discriminator_dominance_and_recon_degradation",
   "config": {
     "init_ckpt": "checkpoints/vae/vae_run5_beta4/last_ckpt.pt",
     "dataset": "data/dataset_64x64.npz",

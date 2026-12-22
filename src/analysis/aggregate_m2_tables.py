@@ -178,12 +178,44 @@ def aggregate_table_2_1(runs_dir: Path, tables_dir: Path) -> Dict[str, Any]:
             }
         )
 
+    m1_test_fallback: Dict[str, Tuple[Optional[float], Optional[float]]] = {}
+    t13_csv = tables_dir / "table_1_3.csv"
+    if t13_csv.is_file():
+        with open(t13_csv, "r", newline="", encoding="utf-8") as f:
+            for erow in csv.DictReader(f):
+                erid = str(erow.get("run_id", erow.get("winning_run_id", ""))).strip()
+                t_acc = _safe_float(erow.get("test_acc", erow.get("test_top1_acc_pct")))
+                t_f1 = _safe_float(erow.get("test_macro_f1", erow.get("test_macro_f1_pct")))
+                if erid and t_acc is not None and t_f1 is not None:
+                    # Normalize percentage vs [0,1] scale
+                    if t_acc > 1.0:
+                        t_acc /= 100.0
+                    if t_f1 > 1.0:
+                        t_f1 /= 100.0
+                    m1_test_fallback[erid] = (t_acc, t_f1)
+    # Also preserve existing table_2_1_classifiers.csv TEST metrics for M1 refs if present
+    existing_t21 = tables_dir / "table_2_1_classifiers.csv"
+    if existing_t21.is_file():
+        with open(existing_t21, "r", newline="", encoding="utf-8") as f:
+            for erow in csv.DictReader(f):
+                erid = str(erow.get("winning_run_id", "")).strip()
+                t_acc = _safe_float(erow.get("test_top1_acc_pct"))
+                t_f1 = _safe_float(erow.get("test_macro_f1_pct"))
+                if erid and erid not in m1_test_fallback and t_acc is not None and t_f1 is not None:
+                    m1_test_fallback[erid] = (t_acc / 100.0, t_f1 / 100.0)
+
     for ref_id, label, val_leaked in M1_REF_SPECS:
         ref = by_id.get(ref_id)
         if ref is None:
             rows.append({"classifier": label, "winning_run_id": ref_id, "notes": "missing run JSON"})
             continue
         fm = ref.get("final_metrics", {})
+        test_acc = _safe_float(fm.get("test_acc"))
+        test_f1 = _safe_float(fm.get("test_macro_f1"))
+        if (test_acc is None or test_f1 is None) and ref_id in m1_test_fallback:
+            fb_acc, fb_f1 = m1_test_fallback[ref_id]
+            test_acc = test_acc if test_acc is not None else fb_acc
+            test_f1 = test_f1 if test_f1 is not None else fb_f1
         rows.append(
             {
                 "classifier": label,
@@ -191,8 +223,8 @@ def aggregate_table_2_1(runs_dir: Path, tables_dir: Path) -> Dict[str, Any]:
                 "total_params": fm.get("total_params", ""),
                 "val_top1_acc_pct": "N/A (leaked)" if val_leaked else _fmt_pct(_safe_float(fm.get("best_val_acc"))),
                 "val_macro_f1_pct": "N/A (leaked)" if val_leaked else _fmt_pct(_safe_float(fm.get("best_val_macro_f1"))),
-                "test_top1_acc_pct": _fmt_pct(_safe_float(fm.get("test_acc"))),
-                "test_macro_f1_pct": _fmt_pct(_safe_float(fm.get("test_macro_f1"))),
+                "test_top1_acc_pct": _fmt_pct(test_acc),
+                "test_macro_f1_pct": _fmt_pct(test_f1),
                 "train_time_sec": _fmt_num(_safe_float(ref.get("training_time_sec")), 1),
                 "peak_gpu_mb": _fmt_num(_safe_float(ref.get("peak_vram_mb")), 1),
                 "notes": (
@@ -358,7 +390,7 @@ def aggregate_table_2_3(
     records = _load_json_records(runs_dir)
     by_id = {str(r.get("run_id", "")): r for r in records}
 
-    # Carried-over M1 VAE baseline
+    # Carried-over M1 VAE baseline (supports top-level fields in M1 vae_run5_beta4.json)
     vae_mse: Optional[float] = None
     vae_mae: Optional[float] = None
     vae_time: Any = "M1 baseline"
@@ -366,9 +398,11 @@ def aggregate_table_2_3(
     if vae_runs_dir is not None and (vae_runs_dir / "vae_run5_beta4.json").is_file():
         vrec = json.loads((vae_runs_dir / "vae_run5_beta4.json").read_text(encoding="utf-8"))
         vfm = vrec.get("final_metrics", {})
-        vae_mse = _safe_float(vfm.get("val_mse", vfm.get("best_val_mse")))
-        vae_mae = _safe_float(vfm.get("val_mae"))
-        vae_time = _fmt_num(_safe_float(vrec.get("training_time_sec")), 2) or "M1 baseline"
+        vae_mse = _safe_float(
+            vrec.get("final_val_mse", vfm.get("val_mse", vfm.get("best_val_mse", vrec.get("best_val_mse"))))
+        )
+        vae_mae = _safe_float(vrec.get("final_val_mae", vfm.get("val_mae")))
+        vae_time = _fmt_num(_safe_float(vrec.get("train_time_s", vrec.get("training_time_sec"))), 2) or "M1 baseline"
         vae_d = int(vrec.get("config", {}).get("latent_dim", 128))
 
     # Stable Step 4 VAE-GAN run
@@ -383,7 +417,8 @@ def aggregate_table_2_3(
     failed_gan_runs = [
         r["run_id"]
         for r in records
-        if str(r.get("run_id", "")).startswith("vaegan_") and r.get("status") == "failed"
+        if str(r.get("run_id", "")).startswith("vaegan_")
+        and (r.get("status") == "failed" or "fail" in str(r.get("run_id", "")).lower())
     ]
 
     # Pull optional FID / agreement from Step 3/4 eval JSONs or existing Step 4 table_2_3_vaegan_comparison.csv
@@ -758,6 +793,7 @@ def audit_m2_deliverables(repo_root: Path = Path(".")) -> Dict[str, Any]:
     predictions_present = {
         "Step 1": "step 1 predictions" in pred_text,
         "Step 2": "step 2 predictions" in pred_text and "optimiser" in pred_text,
+        "Step 3": "step 3 prediction" in pred_text,
         "Step 4": "step 4 predictions" in pred_text,
         "Step 5": "step 5 predictions" in pred_text,
     }

@@ -3,10 +3,21 @@
   "fid_5000_classcond": 280.21,
   "fid_5000_unconditional": 282.14,
   "fid_5000_N01_baseline": 266.56,
-  "classifier_agreement_pct": null,
-  "agreement_per_class": null,
-  "val_mse_0_1": 0.021749,
-  "val_mae_0_1": 0.110944,
+  "classifier_agreement_pct": 11.68,
+  "agreement_per_class": {
+    "box turtle": 0.0,
+    "peacock": 1.0,
+    "Leonberg": 0.0,
+    "Newfoundland": 0.0,
+    "howler monkey": 0.2,
+    "fire engine": 0.0,
+    "milk can": 12.0,
+    "snowplow": 0.2,
+    "toilet seat": 5.6,
+    "geyser": 97.8
+  },
+  "val_mse_0_1": 0.021748,
+  "val_mae_0_1": 0.110942,
   "val_psnr_db": 16.63,
   "copy_check_rms_dist_median": 0.1258,
   "copy_check_rms_dist_min": 0.0746,
@@ -17,5 +28,7 @@
   "fid_bias_note": "FID is a biased estimator: with few samples the covariance of 2048-D Inception features is poorly estimated (rank <= N-1) so FID is inflated and its value depends on N. Numbers are only comparable at equal N (here 5,000 generated vs. 11,517 TRAIN reals) and with the same Inception weights; Inception is ImageNet-trained but images are 64x64 upsampled to 299x299, so absolute values are not comparable to published FIDs.",
   "seed": 42,
   "vaegan_sha256": "2b6951289675e42c805f263c8de676fccddfc542bc908279d6f55c552bf79172",
-  "wall_time_sec": 598.4
+  "wall_time_sec": 598.4,
+  "classifier_ckpt": "checkpoints/m2_s2/m2_s2_nadam_lr3e-3_s42/best_ckpt.pt",
+  "classifier_sha256": "52cb02d73d55b97e62a01e28e59ad122f86181e376b86720042ed480ed27b877"
 }
