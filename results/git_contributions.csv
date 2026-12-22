@@ -1,6 +1,6 @@
 member,commits,active_days,code_added,code_removed,other_added,other_removed,main_files
-Abdullah Fouad,20,6,3813,65,20534,36,"src/eval_checkpoint.py, README.md, results/checkpoints.csv"
+Abdullah Fouad,21,7,4008,92,20824,253,"src/eval_checkpoint.py, README.md, results/checkpoints.csv"
 Abdulrhman Khalifa,9,3,5685,0,5385,0,"results/checkpoints.csv, results/figures/fig4_class_samples_vae_vs_vaegan.png, results/figures/fig5_val_rebuilds_vae_vs_vaegan.png"
-Ali Habib,6,2,4810,58,5365,84,"results/checkpoints.csv, results/predictions.md, src/analysis/confusion_matrix.py"
+Ali Habib,7,2,4810,58,5370,89,"results/checkpoints.csv, results/predictions.md, src/analysis/confusion_matrix.py"
 Amr Sakr,9,3,2579,3,9028,23,"results/checkpoints.csv, notebooks/m2_step1_classifiers_colab.ipynb, src/analyze_m2_step1.py"
 Youssef Michael,3,2,1445,13,1504,0,"results/checkpoints.csv, results/predictions.md, results/figures/fig3_unconditional_samples.png"
